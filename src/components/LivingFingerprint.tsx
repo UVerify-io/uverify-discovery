@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 export type Mood = 'idle' | 'absorbing' | 'ready' | 'scanning' | 'verified';
 
@@ -64,6 +64,8 @@ export default function LivingFingerprint({
   mood,
 }: LivingFingerprintProps) {
   const svg = useRef<SVGSVGElement>(null);
+  // The hero and the lookup both show a print, so the SVG ids must differ
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const moodRef = useRef(mood);
   moodRef.current = mood;
   // The ridge text is decoration. Leaving it out of the prerendered HTML keeps
@@ -128,7 +130,7 @@ export default function LivingFingerprint({
       >
         <defs>
           <mask
-            id="ridge-mask"
+            id={`${id}-mask`}
             maskUnits="userSpaceOnUse"
             x="50"
             y="106"
@@ -144,7 +146,7 @@ export default function LivingFingerprint({
               />
             ))}
           </mask>
-          <linearGradient id="scan-beam" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${id}-beam`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="white" stopOpacity="0" />
             <stop offset="1" stopColor="white" stopOpacity="0.95" />
           </linearGradient>
@@ -152,20 +154,20 @@ export default function LivingFingerprint({
         {RIDGES.map(({ ring, path }, ridge) => (
           <path
             key={path}
-            id={`ridge-${ridge}`}
+            id={`${id}-ridge-${ridge}`}
             className="living-fingerprint-ridge living-fingerprint-ridge-line"
             style={{ transitionDelay: `${ring * 50}ms` }}
             d={path}
           />
         ))}
-        <g mask="url(#ridge-mask)">
+        <g mask={`url(#${id}-mask)`}>
           <rect
             className="living-fingerprint-beam"
             x="50"
             y="-114"
             width="678"
             height="220"
-            fill="url(#scan-beam)"
+            fill={`url(#${id}-beam)`}
           />
         </g>
         {isMounted &&
@@ -176,7 +178,7 @@ export default function LivingFingerprint({
               dy="0.35em"
               style={{ transitionDelay: `${ring * 50}ms` }}
             >
-              <textPath href={`#ridge-${ridge}`}>
+              <textPath href={`#${id}-ridge-${ridge}`}>
                 {ridgeText(fingerprint || PLACEHOLDER, ridge)}
               </textPath>
             </text>
