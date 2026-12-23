@@ -7,33 +7,50 @@ interface LivingFingerprintProps {
   mood: Mood;
 }
 
-const RIDGE_COUNT = 10;
-const CENTER_X = 130;
-const CORE_Y = 138;
-const TEXT_REPEATS = 5;
+const TEXT_REPEATS = 3;
 const PLACEHOLDER = '0123456789abcdef'.repeat(4);
 
 const SPEED: Record<Mood, number> = {
-  idle: 6,
-  absorbing: 150,
-  ready: 14,
-  scanning: 45,
-  verified: 10,
+  idle: 14,
+  absorbing: 340,
+  ready: 32,
+  scanning: 110,
+  verified: 24,
 };
 
-const RIDGES = Array.from({ length: RIDGE_COUNT }, (_, index) => {
-  const radius = 8 + index * 12;
-  const height = radius * 1.17;
-  const left = CENTER_X - radius;
-  const right = CENTER_X + radius;
-  // The legs lean to one side, like the loop pattern of a real fingertip
-  return [
-    `M ${left - 46} 330`,
-    `C ${left - 22} 270 ${left} 215 ${left} ${CORE_Y}`,
-    `A ${radius} ${height} 0 0 1 ${right} ${CORE_Y}`,
-    `C ${right} 215 ${right - 14} 270 ${right - 38} 330`,
-  ].join(' ');
-});
+// A loop pattern. All arcs share the centre (416, 583) and their radii grow in
+// steps of 56. Every path runs left to right so its text stands upright.
+const RIDGES = [
+  { ring: 0, path: 'M 377 759 C 377 690 394 636 416 582' },
+  { ring: 0, path: 'M 382 811 L 391 860' },
+  {
+    ring: 1,
+    path: 'M 334 866 C 326 826 322 790 322 750 C 322 670 345 602 365 559 A 56 56 0 0 1 472 583 C 472 625 434 660 434 750 C 434 790 439 820 445 852',
+  },
+  {
+    ring: 2,
+    path: 'M 274 845 C 269 815 266 785 266 750 C 266 665 290 590 315 536 A 112 112 0 0 1 528 583 C 528 640 490 670 490 750 C 490 785 494 812 500 842',
+  },
+  {
+    ring: 3,
+    path: 'M 212 805 L 210 750 C 210 660 235 575 264 512 A 168 168 0 0 1 584 594',
+  },
+  { ring: 3, path: 'M 553 817 C 542 755 544 712 571 648' },
+  {
+    ring: 4,
+    path: 'M 180 585 C 187 555 200 515 213 488 A 224 224 0 0 1 640 583 C 640 670 602 700 602 772',
+  },
+  { ring: 4, path: 'M 153 740 Q 154 690 164 641' },
+  {
+    ring: 5,
+    path: 'M 107 650 C 119 585 138 516 162 465 A 280 280 0 0 1 600 372',
+  },
+  { ring: 5, path: 'M 637 411 A 280 280 0 0 1 696 567' },
+  { ring: 6, path: 'M 81 528 C 100 445 140 380 197 329' },
+  { ring: 6, path: 'M 240 298 A 336 336 0 0 1 690 389' },
+  { ring: 7, path: 'M 102 351 A 392 392 0 0 1 635 258' },
+  { ring: 8, path: 'M 204 189 A 448 448 0 0 1 515 147' },
+];
 
 function ridgeText(fingerprint: string, ridge: number): string {
   const start = (ridge * 7) % fingerprint.length;
@@ -74,10 +91,10 @@ export default function LivingFingerprint({
       travelled += speed * seconds;
       if (period > 0) {
         paths.forEach((path, ridge) => {
-          const offset = (travelled * (1 + ridge * 0.06)) % period;
+          const offset = (travelled * (1 + RIDGES[ridge].ring * 0.08)) % period;
           path.setAttribute(
             'startOffset',
-            String(ridge % 2 === 0 ? offset - period : -offset),
+            String(RIDGES[ridge].ring % 2 === 0 ? offset - period : -offset),
           );
         });
       }
@@ -98,43 +115,82 @@ export default function LivingFingerprint({
   }, [isMounted]);
 
   return (
-    <div className={`living-fingerprint living-fingerprint-${mood}`} aria-hidden="true">
+    <div
+      className={`living-fingerprint living-fingerprint-${mood}`}
+      aria-hidden="true"
+    >
       <span className="living-fingerprint-ripple" />
       <span className="living-fingerprint-ripple living-fingerprint-ripple-late" />
-      <svg ref={svg} viewBox="0 0 260 320" className="relative w-full h-full">
+      <svg
+        ref={svg}
+        viewBox="50 106 678 792"
+        className="relative w-full h-full"
+      >
         <defs>
-          <clipPath id="fingertip">
-            <ellipse cx={CENTER_X} cy="160" rx="122" ry="157" />
-          </clipPath>
-          <linearGradient id="scan-beam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="rgb(80 248 243)" stopOpacity="0" />
-            <stop offset="1" stopColor="rgb(80 248 243)" stopOpacity="0.55" />
-          </linearGradient>
-          {RIDGES.map((path, ridge) => (
-            <path key={ridge} id={`ridge-${ridge}`} d={path} />
-          ))}
-        </defs>
-        <g clipPath="url(#fingertip)">
-          {isMounted &&
-            RIDGES.map((_, ridge) => (
-              <text
-                key={ridge}
+          <mask
+            id="ridge-mask"
+            maskUnits="userSpaceOnUse"
+            x="50"
+            y="106"
+            width="678"
+            height="792"
+          >
+            {RIDGES.map(({ path }) => (
+              <path
+                key={path}
                 className="living-fingerprint-ridge"
-                style={{ transitionDelay: `${ridge * 45}ms` }}
-              >
-                <textPath href={`#ridge-${ridge}`}>
-                  {ridgeText(fingerprint || PLACEHOLDER, ridge)}
-                </textPath>
-              </text>
+                d={path}
+                stroke="white"
+              />
             ))}
-          <g className="living-fingerprint-beam">
-            <rect x="0" y="-70" width="260" height="70" fill="url(#scan-beam)" />
-            <rect x="0" y="-1" width="260" height="2" fill="rgb(199 255 251)" />
-          </g>
+          </mask>
+          <linearGradient id="scan-beam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="white" stopOpacity="0" />
+            <stop offset="1" stopColor="white" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+        {RIDGES.map(({ ring, path }, ridge) => (
+          <path
+            key={path}
+            id={`ridge-${ridge}`}
+            className="living-fingerprint-ridge living-fingerprint-ridge-line"
+            style={{ transitionDelay: `${ring * 50}ms` }}
+            d={path}
+          />
+        ))}
+        <g mask="url(#ridge-mask)">
+          <rect
+            className="living-fingerprint-beam"
+            x="50"
+            y="-114"
+            width="678"
+            height="220"
+            fill="url(#scan-beam)"
+          />
         </g>
+        {isMounted &&
+          RIDGES.map(({ ring, path }, ridge) => (
+            <text
+              key={path}
+              className="living-fingerprint-text"
+              dy="0.35em"
+              style={{ transitionDelay: `${ring * 50}ms` }}
+            >
+              <textPath href={`#ridge-${ridge}`}>
+                {ridgeText(fingerprint || PLACEHOLDER, ridge)}
+              </textPath>
+            </text>
+          ))}
       </svg>
       <span className="living-fingerprint-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <polyline points="5 12.5 10 17.5 19 7" />
         </svg>
       </span>

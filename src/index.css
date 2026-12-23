@@ -354,13 +354,23 @@ body {
   transition: opacity 0.5s;
 }
 .living-fingerprint-ridge {
+  fill: none;
+  stroke-width: 34px;
+  stroke-linecap: round;
+}
+.living-fingerprint-ridge-line {
+  stroke: rgb(var(--print-color));
+  transition: stroke 0.45s;
+}
+.living-fingerprint-text {
   font-family: ui-monospace, monospace;
-  font-size: 9.5px;
-  font-weight: 600;
-  fill: rgb(var(--print-color) / 0.95);
+  font-size: 25px;
+  font-weight: 700;
+  fill: rgb(3 30 48 / 0.85);
   transition: fill 0.45s;
 }
-.living-fingerprint-idle .living-fingerprint-ridge { fill: rgb(184 233 255 / 0.32); }
+.living-fingerprint-idle .living-fingerprint-ridge-line { stroke: rgb(74 116 146); }
+.living-fingerprint-idle .living-fingerprint-text { fill: rgb(214 240 255 / 0.6); }
 .living-fingerprint-absorbing { transform: scale(1.06); }
 .living-fingerprint-absorbing::before,
 .living-fingerprint-scanning::before,
@@ -376,7 +386,7 @@ body {
 }
 @keyframes fingerprint-scan {
   from { transform: translateY(0); }
-  to { transform: translateY(390px); }
+  to { transform: translateY(1012px); }
 }
 .living-fingerprint-ripple {
   position: absolute;
