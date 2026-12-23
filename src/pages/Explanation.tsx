@@ -43,7 +43,7 @@ export default function Explanation() {
         <Step
           number="2"
           title="Sign one transaction"
-          description="The fingerprint and your metadata are stored permanently on the Cardano blockchain. A small fee applies: typically ~0.17 ADA, up to ~0.45 ADA with extensive metadata."
+          description="The fingerprint and your metadata are stored permanently on the Cardano blockchain. You pay only the network fee, typically under 0.5 ADA. Your first certificate costs about 2 ADA, including a refundable deposit."
         />
         <Step
           number="3"

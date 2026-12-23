@@ -39,7 +39,7 @@ export default function Contact() {
         hello@uverify.io
       </a>
 
-      <p className="mb-6 text-xs text-white/35 text-center leading-relaxed h-xs:mb-4">
+      <p className="mb-6 text-xs text-white/60 text-center leading-relaxed h-xs:mb-4">
         <a
           className="underline underline-offset-2 hover:text-white/60"
           target="_blank"

@@ -10,7 +10,6 @@ import Statistics from './pages/Statistics';
 import TryIt from './pages/TryIt';
 import UseCases from './pages/UseCases';
 import Logo from './assets/uverify.svg';
-import Button from './components/Button';
 import { Link } from 'react-router';
 import type { MetaFunction } from 'react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -130,6 +129,7 @@ export default function App({
   loaderData: { posts: TeaserPost[] };
 }) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [animationsReady, setAnimationsReady] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const slideContents = useMemo(
@@ -153,6 +153,11 @@ export default function App({
   useEffect(() => {
     const container = containerRef.current;
     const observers: IntersectionObserver[] = [];
+    setAnimationsReady(true);
+    // Page Down, Space and the arrow keys only scroll the element that has focus
+    if (document.activeElement === document.body) {
+      container?.focus({ preventScroll: true });
+    }
 
     SLIDES.forEach((slide, index) => {
       const el = document.getElementById(slide.id);
@@ -212,7 +217,11 @@ export default function App({
   };
 
   return (
-    <div ref={containerRef} className="overflow-y-auto overscroll-contain h-dvh text-white no-scrollbar">
+    <div
+      ref={containerRef}
+      tabIndex={-1}
+      className={`overflow-y-auto overscroll-contain h-dvh text-white no-scrollbar outline-none motion-safe:scroll-smooth ${animationsReady ? 'animations-ready' : ''}`}
+    >
       {/* Fixed top bar */}
       <div className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 h-16 backdrop-blur-md">
         <div
@@ -262,12 +271,14 @@ export default function App({
             <DiscordIcon />
             <span className="hidden md:inline">Discord</span>
           </a>
-          <Button
-            label="Launch App"
-            color="white"
-            variant="glass"
-            onClick={() => window.open('https://app.uverify.io', '_blank')}
-          />
+          <a
+            href="https://app.uverify.io"
+            target="_blank"
+            rel="noreferrer"
+            className="border border-[#FFFFFF40] rounded-xl bg-white/30 hover:bg-white/45 px-4 py-2 text-base font-medium text-white transition duration-200"
+          >
+            Launch App
+          </a>
         </div>
       </div>
 
@@ -296,15 +307,22 @@ export default function App({
         <section
           key={slide.id}
           id={slide.id}
-          // section-animate: starts invisible (opacity 0, translated up)
-          // section-visible: added by IntersectionObserver → plays the fade-up transition
-          // The first section also gets section-visible immediately so there's no flash on load
+          // section-visible: added by IntersectionObserver → plays the entrance transition
+          // The first section gets section-visible immediately so there's no flash on load
           // min-h-svh (not dvh): the dynamic viewport unit changes while the
           // mobile URL bar collapses, resizing every section mid-scroll and
           // making the visible content jump. svh stays constant during scroll.
-          className={`section-animate ${slide.anim} ${index === 0 ? 'section-visible' : ''} min-h-svh flex items-center justify-center ${slide.bg} pt-16 pb-16 sm:pt-0 sm:pb-0`}
+          // py-16 keeps the content clear of the fixed header when a section is
+          // taller than the viewport.
+          className={`${index === 0 ? 'section-visible' : ''} min-h-svh flex items-center justify-center ${slide.bg} py-16`}
         >
-          {slideContents[index]}
+          {/* The entrance animation moves this wrapper and not the section,
+              so an anchor jump lands on a box that stays where it is */}
+          <div
+            className={`section-animate ${slide.anim} w-full flex justify-center`}
+          >
+            {slideContents[index]}
+          </div>
         </section>
       ))}
     </div>

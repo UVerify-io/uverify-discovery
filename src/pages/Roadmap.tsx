@@ -163,10 +163,10 @@ function Column({ status, label, color, items }: RoadmapColumnProps) {
             href="https://github.com/orgs/UVerify-io/projects/1"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 border-dashed py-2 text-xs text-white/30 hover:text-white/55 hover:border-white/25 transition-colors duration-200"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 border-dashed py-2 text-xs text-white/60 hover:text-white/90 hover:border-white/25 transition-colors duration-200"
           >
             <span>+{hidden} more</span>
-            <span className="text-white/20">·</span>
+            <span className="text-white/40">·</span>
             <span>view on GitHub</span>
           </a>
         )}
@@ -238,12 +238,12 @@ export default function Roadmap() {
         href="https://github.com/orgs/UVerify-io/projects/1"
         target="_blank"
         rel="noreferrer"
-        className="text-white/40 text-xs mb-1 hover:text-white/70 transition-colors h-xs:mb-2"
+        className="text-white/70 text-xs mb-1 hover:text-white transition-colors h-xs:mb-2"
       >
         View public roadmap on GitHub &rarr;
       </a>
       {formattedDate && (
-        <p className="text-white/25 text-xs mb-8 h-xs:mb-4">Updated {formattedDate}</p>
+        <p className="text-white/50 text-xs mb-8 h-xs:mb-4">Updated {formattedDate}</p>
       )}
       {!formattedDate && <div className="mb-8 h-xs:mb-4" />}
 
@@ -260,10 +260,10 @@ export default function Roadmap() {
         rel="noreferrer"
         className="group flex items-center gap-3 mt-6 px-5 py-3 rounded-2xl border border-dashed border-white/20 hover:border-white/35 hover:bg-black/30 transition-all duration-300 h-xs:mt-4"
       >
-        <span className="text-white/30 group-hover:text-white/60 transition-colors duration-200">
+        <span className="text-white/50 group-hover:text-white/80 transition-colors duration-200">
           <PlusCircleIcon />
         </span>
-        <span className="text-sm text-white/35 group-hover:text-white/65 transition-colors duration-200 h-xs:text-xs">
+        <span className="text-sm text-white/65 group-hover:text-white/90 transition-colors duration-200 h-xs:text-xs">
           Propose a feature for our roadmap
         </span>
       </a>

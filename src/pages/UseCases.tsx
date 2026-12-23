@@ -135,7 +135,7 @@ function UseCaseCard({
       {highlight && (
         <p className="text-xs text-cyan-400/70 mt-2 h-xs:hidden">{highlight}</p>
       )}
-      <span className="text-xs text-white/25 group-hover:text-white/60 mt-3 transition-colors h-xs:hidden">
+      <span className="text-xs text-white/70 group-hover:text-white mt-3 transition-colors h-xs:hidden">
         Read the docs &rarr;
       </span>
     </a>
@@ -167,7 +167,7 @@ export default function UseCases() {
           tag="NFT + NFC"
           description="Physical products ship with a QR-gated certificate. Scan the item, claim ownership, mint your NFT, and build a tamper-proof link tree, all in the browser."
           href="https://docs.uverify.io/use-cases/connected-goods"
-          highlight="33 certificates issued on mainnet"
+          highlight="Live on Cardano mainnet"
         />
         <UseCaseCard
           icon={<ScrollIcon />}

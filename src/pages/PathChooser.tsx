@@ -71,7 +71,7 @@ function PathCard({ icon, title, subtitle, cta, onClick }: PathCardProps) {
       <p className="text-sm text-white/55 mb-4 h-xs:text-xs h-xs:mb-2 leading-snug">
         {subtitle}
       </p>
-      <span className="text-xs font-semibold uppercase tracking-wider text-white/35 group-hover:text-white/80 transition-colors duration-200">
+      <span className="text-xs font-semibold uppercase tracking-wider text-white/70 group-hover:text-white transition-colors duration-200">
         {cta} &rarr;
       </span>
     </button>
@@ -111,8 +111,8 @@ export default function PathChooser() {
           icon={<SearchIcon />}
           title="I want to verify something"
           subtitle="Drag, drop, and instantly check if a file or document is authentic."
-          cta="Open the app"
-          onClick={() => window.open('https://app.uverify.io/verify', '_blank')}
+          cta="Check it right here"
+          onClick={() => scrollToSection('fingerprint')}
         />
       </div>
     </div>

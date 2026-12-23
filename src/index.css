@@ -17,44 +17,49 @@ body {
 }
 
 /* ── Section entrance animations ───────────────────────────────────────────
-   Four variants with distinct character. All resolve when .section-visible
-   is added by IntersectionObserver. The first section gets .section-visible
-   in JSX so it is instant on load with no flash. */
-
-/* Shared resolved state */
-.section-animate.section-visible {
-  opacity: 1;
-  transform: none;
-}
+   Four variants with distinct character. Content is only hidden once
+   .animations-ready is set after hydration, so the page stays readable when
+   JavaScript is off or fails to load. .section-visible is added by
+   IntersectionObserver. The first section gets it in JSX so it is instant on
+   load with no flash. The transition belongs to the visible state, so content
+   animates in but is hidden without a fade when the page hydrates. */
 
 /* 1. Rise — direct, purposeful (default upward fade) */
-.anim-rise {
+.section-visible > .anim-rise {
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animations-ready section:not(.section-visible) > .anim-rise {
   opacity: 0;
   transform: translateY(32px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 /* 2. Scale — modern zoom-fade, feels premium */
-.anim-scale {
-  opacity: 0;
-  transform: scale(0.96) translateY(12px);
+.section-visible > .anim-scale {
   transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
+.animations-ready section:not(.section-visible) > .anim-scale {
+  opacity: 0;
+  transform: scale(0.96) translateY(12px);
+}
 
 /* 3. Deep — large travel with a soft spring, dramatic reveal */
-.anim-deep {
-  opacity: 0;
-  transform: translateY(56px);
+.section-visible > .anim-deep {
   transition: opacity 0.75s cubic-bezier(0, 0.9, 0.57, 1),
               transform 0.75s cubic-bezier(0, 0.9, 0.57, 1);
 }
+.animations-ready section:not(.section-visible) > .anim-deep {
+  opacity: 0;
+  transform: translateY(56px);
+}
 
 /* 4. Soft — minimal movement, long fade; calm/editorial feel */
-.anim-soft {
+.section-visible > .anim-soft {
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.animations-ready section:not(.section-visible) > .anim-soft {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 1s ease-out, transform 1s ease-out;
 }
 
 @theme {

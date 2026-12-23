@@ -101,7 +101,7 @@ function DevCard({ icon, title, items, href, cta }: DevCardProps) {
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="text-xs font-semibold uppercase tracking-wider text-white/40 hover:text-white/80 transition-colors duration-200"
+        className="text-xs font-semibold uppercase tracking-wider text-white/70 hover:text-white transition-colors duration-200"
       >
         {cta} &rarr;
       </a>

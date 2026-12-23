@@ -48,11 +48,30 @@ const SparklesIcon = () => (
   </svg>
 );
 
+function ResourceLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="text-white/85 underline underline-offset-2 decoration-white/40 hover:text-white transition-colors duration-200"
+    >
+      {children}
+    </a>
+  );
+}
+
 interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
   accent: string;
-  items: string[];
+  items: React.ReactNode[];
 }
 
 function FeatureCard({ icon, title, accent, items }: FeatureCardProps) {
@@ -65,10 +84,10 @@ function FeatureCard({ icon, title, accent, items }: FeatureCardProps) {
         {title}
       </h3>
       <ul className="flex flex-col gap-2.5">
-        {items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-sm text-white/65 h-xs:text-xs">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-start gap-2.5 text-sm text-white/65 h-xs:text-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-white/35 mt-1.5 flex-shrink-0" />
-            {item}
+            <span>{item}</span>
           </li>
         ))}
       </ul>
@@ -118,11 +137,39 @@ export default function Features() {
           title="LLM First"
           accent="border-green-400/20"
           items={[
-            'Agents verify any hash with a single GET request, without a key or wallet',
-            'llms.txt with a ready-to-use recipe, llms-full.txt with the complete docs',
-            'OpenAPI specification for tool calling',
-            'Claude skill that knows the SDK, the API and custom templates',
-            'Agent receipts prove which terms an AI agent accepted',
+            <>
+              Agents verify any hash with a{' '}
+              <ResourceLink href="https://docs.uverify.io/api-docs">
+                single GET request
+              </ResourceLink>
+              , without a key or wallet
+            </>,
+            <>
+              <ResourceLink href="/llms.txt">llms.txt</ResourceLink> with a
+              ready-to-use recipe,{' '}
+              <ResourceLink href="https://docs.uverify.io/llms-full.txt">
+                llms-full.txt
+              </ResourceLink>{' '}
+              with the complete docs
+            </>,
+            <>
+              <ResourceLink href="https://api.uverify.io/v1/api-docs">
+                OpenAPI specification
+              </ResourceLink>{' '}
+              for tool calling
+            </>,
+            <>
+              <ResourceLink href="https://github.com/UVerify-io/uverify-claude-skill">
+                Claude skill
+              </ResourceLink>{' '}
+              that knows the SDK, the API and custom templates
+            </>,
+            <>
+              <ResourceLink href="https://docs.uverify.io/templates/built-in#agentreceipt">
+                Agent receipts
+              </ResourceLink>{' '}
+              prove which terms an AI agent accepted
+            </>,
           ]}
         />
       </div>
@@ -131,7 +178,7 @@ export default function Features() {
         href="https://docs.uverify.io"
         target="_blank"
         rel="noreferrer"
-        className="mt-6 text-sm text-white/40 hover:text-white/80 transition-colors duration-200 underline underline-offset-4 h-xs:mt-3"
+        className="mt-6 text-sm text-white/70 hover:text-white transition-colors duration-200 underline underline-offset-4 h-xs:mt-3"
       >
         Full documentation at docs.uverify.io &rarr;
       </a>

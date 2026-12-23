@@ -141,14 +141,14 @@ export default function DonutChart({
         fontFamily="system-ui"
         style={{ pointerEvents: 'none' }}
       >
-        {total}
+        {total.toLocaleString('en-US')}
       </text>
       <text
         x={cx}
         y={cy + 16}
         textAnchor="middle"
         dominantBaseline="central"
-        fill="rgba(255,255,255,0.35)"
+        fill="rgba(255,255,255,0.55)"
         fontSize="10"
         fontFamily="system-ui"
         style={{ pointerEvents: 'none' }}
