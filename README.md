@@ -56,8 +56,8 @@ npm run deploy
 
 | Path | Description |
 |---|---|
-| `/` | Landing page (About, How It Works, Stats, Use Cases, Features, Developer Docs, Roadmap, Contact) |
-| `/fingerprint` | Animated explainer and lookup by text, file or hash (`?hash=<sha256>` prefills it) |
+| `/` | Landing page (About, How It Works, Fingerprint Lookup, Stats, Use Cases, Features, Developer Docs, Roadmap, Contact) |
+| `/?hash=<sha256>` | Landing page with the fingerprint lookup prefilled |
 | `/blog` | Blog index |
 | `/blog/<slug>` | Individual post |
 | `/blog/rss.xml` | RSS 2.0 feed |

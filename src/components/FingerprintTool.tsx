@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import {
   certificateUrl,
   DEMO_FINGERPRINT,
@@ -7,6 +13,7 @@ import {
   isFingerprint,
   sha256Hex,
 } from '../lib/fingerprint';
+import LivingFingerprint, { type Mood } from './LivingFingerprint';
 
 
 const TYPING_INTERVAL_MS = 90;
@@ -15,10 +22,62 @@ const SCRAMBLE_INTERVAL_MS = 40;
 // Keep in sync with the duration of .fingerprint-progress in index.css
 const CALCULATION_MS = 3000;
 
+const MAX_FLYING_CHARACTERS = 28;
+
 type Stage = 'typing' | 'hashing' | 'calculating' | 'verified' | 'live';
 
 const wait = (milliseconds: number) =>
   new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+function flyCharacters(characters: string, from: Element, to: Element) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = from.getBoundingClientRect();
+  const end = to.getBoundingClientRect();
+  Array.from(characters)
+    .slice(0, MAX_FLYING_CHARACTERS)
+    .forEach((character, index) => {
+      const particle = document.createElement('span');
+      particle.textContent = character;
+      particle.className = 'flying-character';
+      particle.setAttribute('aria-hidden', 'true');
+      document.body.append(particle);
+
+      const spread = (size: number) => (Math.random() - 0.5) * size;
+      const startX = start.left + start.width / 2 + spread(start.width * 0.6);
+      const startY = start.top + start.height / 2 + spread(start.height * 0.5);
+      const endX = end.left + end.width / 2 + spread(end.width * 0.4);
+      const endY = end.top + end.height / 2 + spread(end.height * 0.4);
+      const bend = 60 + Math.random() * 70;
+      const place = (x: number, y: number, rotation: number, scale: number) =>
+        `translate(${x}px, ${y}px) rotate(${rotation}deg) scale(${scale})`;
+
+      const animation = particle.animate(
+        [
+          { transform: place(startX, startY, 0, 0.6), opacity: 0 },
+          { opacity: 1, offset: 0.2 },
+          {
+            transform: place(
+              (startX + endX) / 2,
+              (startY + endY) / 2 - bend,
+              spread(260),
+              1.5,
+            ),
+            opacity: 1,
+            offset: 0.55,
+          },
+          { transform: place(endX, endY, spread(500), 0.4), opacity: 0 },
+        ],
+        {
+          duration: 850,
+          delay: index * 38,
+          easing: 'cubic-bezier(0.4, 0, 0.3, 1)',
+          fill: 'both',
+        },
+      );
+      animation.onfinish = () => particle.remove();
+      animation.oncancel = () => particle.remove();
+    });
+}
 
 function scramble(revealed: number): string {
   let result = DEMO_FINGERPRINT.slice(0, revealed);
@@ -44,23 +103,8 @@ const FileIcon = ({ className }: { className: string }) => (
   </svg>
 );
 
-const CheckIcon = () => (
-  <svg
-    className="w-5 h-5"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="3"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <polyline className="fingerprint-check" points="4 12.5 10 18 20 6.5" />
-  </svg>
-);
-
 const boxClasses =
-  'w-full h-44 rounded-2xl border bg-black/25 backdrop-blur-sm transition-all duration-300';
+  'w-full h-28 md:h-48 rounded-2xl border bg-black/25 backdrop-blur-sm transition-all duration-300';
 const fieldClasses = `${boxClasses} block resize-none p-4 text-white placeholder:text-white/40 outline-none focus:border-cyan-400/60 focus:bg-black/35`;
 const verifyClasses =
   'relative overflow-hidden inline-flex items-center justify-center gap-2 min-w-56 rounded-xl border px-8 py-3 text-base font-semibold transition-all duration-300';
@@ -79,6 +123,11 @@ export default function FingerprintTool() {
   const inputVersion = useRef(0);
   const contentField = useRef<HTMLTextAreaElement>(null);
   const filePicker = useRef<HTMLInputElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const contentBox = useRef<HTMLDivElement>(null);
+  const printBox = useRef<HTMLDivElement>(null);
+  const fingerprintBox = useRef<HTMLDivElement>(null);
+  const verifyLink = useRef<HTMLAnchorElement>(null);
 
   const isLive = stage === 'live';
 
@@ -97,25 +146,41 @@ export default function FingerprintTool() {
     setStage('live');
   }, [reset]);
 
+  const fly = useCallback(
+    (
+      characters: string,
+      from: RefObject<HTMLDivElement | null>,
+      to: RefObject<HTMLDivElement | null>,
+    ) => {
+      if (from.current && to.current) {
+        flyCharacters(characters, from.current, to.current);
+      }
+    },
+    [],
+  );
+
   const enterFingerprint = useCallback(
     (value: string) => {
       reset();
-      setFingerprintInput(extractFingerprint(value) ?? value);
+      const found = extractFingerprint(value);
+      if (found) fly(found, fingerprintBox, printBox);
+      setFingerprintInput(found ?? value);
       setSource(value === '' ? 'content' : 'fingerprint');
     },
-    [reset],
+    [reset, fly],
   );
 
   const enterText = useCallback(
-    async (value: string) => {
+    async (value: string, added: string) => {
       reset();
       setText(value);
       if (value === '') return;
+      fly(added.trim(), contentBox, printBox);
       const version = inputVersion.current;
       const fingerprint = await sha256Hex(new TextEncoder().encode(value));
       if (version === inputVersion.current) setFingerprintInput(fingerprint);
     },
-    [reset],
+    [reset, fly],
   );
 
   const enterFile = useCallback(
@@ -125,15 +190,20 @@ export default function FingerprintTool() {
       const version = inputVersion.current;
       try {
         const fingerprint = await sha256Hex(await file.arrayBuffer());
-        if (version === inputVersion.current) setFingerprintInput(fingerprint);
+        if (version !== inputVersion.current) return;
+        setFingerprintInput(fingerprint);
+        fly(fingerprint, contentBox, printBox);
       } catch {
         if (version !== inputVersion.current) return;
         reset();
         setError('This file could not be read. Please try another one.');
       }
     },
-    [reset],
+    [reset, fly],
   );
+
+  const scrollIntoView = () =>
+    container.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   useEffect(() => {
     if (demoRun === 0) {
@@ -141,6 +211,7 @@ export default function FingerprintTool() {
       if (linked) {
         goLive();
         enterFingerprint(linked);
+        scrollIntoView();
         return;
       }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -150,11 +221,26 @@ export default function FingerprintTool() {
     }
 
     let cancelled = false;
+    let stopObserving = () => {};
     cancelDemo.current = () => {
       cancelled = true;
     };
 
+    const becomesVisible = new Promise<void>((resolve) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          resolve();
+        },
+        { threshold: 0.4 },
+      );
+      if (container.current) observer.observe(container.current);
+      stopObserving = () => observer.disconnect();
+    });
+
     async function playDemo() {
+      await becomesVisible;
       await wait(600);
       for (let length = 1; length <= DEMO_TEXT.length; length++) {
         if (cancelled) return;
@@ -164,6 +250,10 @@ export default function FingerprintTool() {
       await wait(400);
       if (cancelled) return;
       setStage('hashing');
+      fly(DEMO_TEXT.replace(' ', ''), contentBox, printBox);
+      await wait(900);
+      if (cancelled) return;
+      fly(DEMO_FINGERPRINT, printBox, fingerprintBox);
       for (let frame = 0; frame <= SCRAMBLE_FRAMES; frame++) {
         if (cancelled) return;
         setFingerprintInput(
@@ -186,8 +276,9 @@ export default function FingerprintTool() {
     playDemo();
     return () => {
       cancelled = true;
+      stopObserving();
     };
-  }, [demoRun, goLive, enterFingerprint]);
+  }, [demoRun, goLive, enterFingerprint, fly]);
 
   // Lets a visitor paste right after opening the page, without picking a box
   useEffect(() => {
@@ -199,9 +290,10 @@ export default function FingerprintTool() {
       if (!file && pasted === '') return;
       event.preventDefault();
       goLive();
+      scrollIntoView();
       if (file) enterFile(file);
       else if (extractFingerprint(pasted)) enterFingerprint(pasted);
-      else enterText(pasted);
+      else enterText(pasted, pasted);
     };
     window.addEventListener('paste', handlePaste);
     return () => window.removeEventListener('paste', handlePaste);
@@ -215,10 +307,21 @@ export default function FingerprintTool() {
 
   const fingerprint = isLive ? extractFingerprint(fingerprintInput) : null;
   const enteredByFingerprint = isLive && source === 'fingerprint';
+  const mood: Mood =
+    stage === 'hashing'
+      ? 'absorbing'
+      : stage === 'calculating'
+        ? 'scanning'
+        : stage === 'verified'
+          ? 'verified'
+          : fingerprint
+            ? 'ready'
+            : 'idle';
   const looksLikeFingerprint = isLive && isFingerprint(text);
 
   return (
     <div
+      ref={container}
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {
         const file = event.dataTransfer.files[0];
@@ -228,8 +331,8 @@ export default function FingerprintTool() {
         enterFile(file);
       }}
     >
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-5 items-center">
-        <div>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-8 items-center">
+        <div ref={contentBox}>
           <label
             htmlFor="fingerprint-content"
             className="block text-sm font-semibold mb-2 text-white/80"
@@ -272,7 +375,13 @@ export default function FingerprintTool() {
               onFocus={() => {
                 if (!isLive) goLive();
               }}
-              onChange={(event) => enterText(event.target.value)}
+              onChange={(event) => {
+                const { value } = event.target;
+                const typed = value.startsWith(text)
+                  ? value.slice(text.length)
+                  : '';
+                enterText(value, typed);
+              }}
               placeholder={isLive ? 'Type text or drop a file here' : ''}
               className={`${fieldClasses} border-white/25 text-base`}
             />
@@ -280,24 +389,16 @@ export default function FingerprintTool() {
         </div>
 
         <div
-          className="flex md:flex-col items-center justify-center gap-2 text-white/50 md:pt-7"
-          aria-hidden="true"
+          ref={printBox}
+          className="mx-auto w-44 h-54 md:w-60 md:h-74 lg:w-68 lg:h-84"
         >
-          <span className="text-xs font-mono">SHA-256</span>
-          <svg
-            className={`w-8 h-8 rotate-90 md:rotate-0 ${stage === 'hashing' ? 'fingerprint-flow text-cyan-300' : ''}`}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M3 12h18m0 0-6-6m6 6-6 6" />
-          </svg>
+          <LivingFingerprint
+            fingerprint={isLive ? (fingerprint ?? '') : fingerprintInput}
+            mood={mood}
+          />
         </div>
 
-        <div>
+        <div ref={fingerprintBox}>
           <label
             htmlFor="fingerprint-hash"
             className="block text-sm font-semibold mb-2 text-white/80"
@@ -318,7 +419,7 @@ export default function FingerprintTool() {
             onKeyDown={(event) => {
               if (event.key !== 'Enter') return;
               event.preventDefault();
-              if (fingerprint) window.location.assign(certificateUrl(fingerprint));
+              verifyLink.current?.click();
             }}
             placeholder={isLive ? 'Or paste a fingerprint here' : ''}
             aria-describedby="fingerprint-hint"
@@ -359,6 +460,7 @@ export default function FingerprintTool() {
       <div className="mt-3 flex flex-col items-center gap-4">
         {fingerprint ? (
           <a
+            ref={verifyLink}
             href={certificateUrl(fingerprint)}
             className={`${verifyClasses} border-cyan-300/60 bg-cyan-500/40 hover:bg-cyan-500/60 text-white`}
           >
@@ -380,7 +482,6 @@ export default function FingerprintTool() {
               <span className="fingerprint-progress absolute inset-y-0 left-0 bg-cyan-500/50" />
             )}
             <span className="relative inline-flex items-center gap-2">
-              {stage === 'verified' && <CheckIcon />}
               {stage === 'calculating'
                 ? 'Calculating…'
                 : stage === 'verified'

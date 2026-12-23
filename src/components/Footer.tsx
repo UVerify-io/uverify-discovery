@@ -79,7 +79,7 @@ export default function Footer() {
       </div>
       <div className="text-sm mt-8 px-4 flex flex-col justify-center items-center text-center">
         <div>
-          <Link to="/fingerprint">Look up a Fingerprint</Link>
+          <Link to="/#fingerprint">Look up a Fingerprint</Link>
           <span className="mx-1">|</span>
           <Link to="/blog">Blog</Link>
           <span className="mx-1">|</span>

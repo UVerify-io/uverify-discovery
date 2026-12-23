@@ -2,7 +2,6 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes';
 
 export default [
   index('./App.tsx'),
-  route('fingerprint', './pages/FingerprintExplainer.tsx'),
   route('terms-of-use', './pages/TermsOfUse.tsx'),
   route('privacy-policy', './pages/PrivacyPolicy.tsx'),
   route('blog', './pages/blog/Index.tsx'),

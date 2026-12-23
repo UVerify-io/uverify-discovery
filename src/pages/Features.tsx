@@ -33,6 +33,21 @@ const CodeIcon = () => (
   </svg>
 );
 
+const SparklesIcon = () => (
+  <svg
+    className="w-7 h-7"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M10 4 11.8 9.2 17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8Z" />
+    <path d="M18.5 3v4M16.5 5h4M18.5 16v4M16.5 18h4" />
+  </svg>
+);
+
 interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
@@ -63,7 +78,7 @@ function FeatureCard({ icon, title, accent, items }: FeatureCardProps) {
 
 export default function Features() {
   return (
-    <div className="w-11/12 md:w-10/12 lg:w-8/12 flex flex-col items-center py-8">
+    <div className="w-11/12 md:w-10/12 lg:w-10/12 flex flex-col items-center py-8">
       <h1 className="text-3xl md:text-4xl font-extrabold mb-2 text-center h-xs:text-xl h-xs:mb-1">
         Why UVerify?
       </h1>
@@ -71,7 +86,7 @@ export default function Features() {
         A platform anyone can build on, and deploy from.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
         <FeatureCard
           icon={<BuildingIcon />}
           title="Enterprise-Ready"
@@ -87,7 +102,7 @@ export default function Features() {
         />
         <FeatureCard
           icon={<CodeIcon />}
-          title="Developer-Friendly"
+          title="Human Developer Friendly"
           accent="border-cyan-400/20"
           items={[
             'Public REST API: no key needed, free and unlimited lookups',
@@ -96,6 +111,18 @@ export default function Features() {
             'Short share links with preview cards for social media',
             'Turn certificates into CIP-68 NFTs',
             'Fully open source: self-host the entire stack',
+          ]}
+        />
+        <FeatureCard
+          icon={<SparklesIcon />}
+          title="LLM First"
+          accent="border-green-400/20"
+          items={[
+            'Agents verify any hash with a single GET request, without a key or wallet',
+            'llms.txt with a ready-to-use recipe, llms-full.txt with the complete docs',
+            'OpenAPI specification for tool calling',
+            'Claude skill that knows the SDK, the API and custom templates',
+            'Agent receipts prove which terms an AI agent accepted',
           ]}
         />
       </div>

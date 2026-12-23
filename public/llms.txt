@@ -34,7 +34,7 @@ Example: the text `Hello World` has the hash `a591a6d40bf420404a011733cfb7b190d6
 ## Product
 
 - [Web App](https://app.uverify.io): Drag-and-drop notarization and verification — no code required
-- [Fingerprint Lookup](https://uverify.io/fingerprint/): Animated explainer. Enter text, a file or a known hash, or link to it with `?hash={hash}`
+- [Fingerprint Lookup](https://uverify.io/#fingerprint): Enter text, a file or a known hash. `https://uverify.io/?hash={hash}` opens it prefilled
 - [API](https://api.uverify.io/api/v1): Public REST API for programmatic notarization and verification, no API key required
 - [Documentation](https://docs.uverify.io): Full developer and platform documentation
 

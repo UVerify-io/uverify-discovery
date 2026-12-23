@@ -7,6 +7,7 @@ import Features from './pages/Features';
 import PathChooser from './pages/PathChooser';
 import Roadmap from './pages/Roadmap';
 import Statistics from './pages/Statistics';
+import TryIt from './pages/TryIt';
 import UseCases from './pages/UseCases';
 import Logo from './assets/uverify.svg';
 import Button from './components/Button';
@@ -102,6 +103,7 @@ const SLIDES = [
   { id: 'about',       label: 'Home',          bg: 'bg-main-gradient',        anim: '' },
   { id: 'path-chooser',label: 'Start Here',    bg: 'bg-path-gradient',        anim: 'anim-scale' },
   { id: 'explanation', label: 'How It Works',  bg: 'bg-explanation-gradient', anim: 'anim-deep' },
+  { id: 'fingerprint', label: 'Try It',        bg: 'bg-path-gradient',        anim: 'anim-soft' },
   { id: 'statistics',  label: 'Live Stats',    bg: 'bg-dark-gradient',        anim: 'anim-scale' },
   { id: 'use-cases',   label: 'Use Cases',     bg: 'bg-ocean-gradient',       anim: 'anim-rise' },
   { id: 'features',    label: 'Features',      bg: 'bg-features-gradient',    anim: 'anim-deep' },
@@ -135,6 +137,7 @@ export default function App({
       <About />,
       <PathChooser />,
       <Explanation />,
+      <TryIt />,
       <Statistics />,
       <UseCases />,
       <Features />,
