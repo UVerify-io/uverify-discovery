@@ -31,6 +31,7 @@ export default {
     const blogSlugs = getNonDraftBlogSlugs();
     return [
       '/',
+      '/fingerprint',
       '/terms-of-use',
       '/privacy-policy',
       '/blog',

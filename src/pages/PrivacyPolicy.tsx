@@ -2,6 +2,14 @@ import { Link, useLocation } from 'react-router-dom';
 import Footer from '../components/Footer';
 import { useLayoutEffect } from 'react';
 import Logo from '../assets/uverify.svg';
+import { pageMeta } from '../lib/siteMeta';
+
+export const meta = () =>
+  pageMeta({
+    title: 'Privacy Policy | UVerify',
+    description: 'How UVerify handles personal data.',
+    path: '/privacy-policy/',
+  });
 
 export default function PrivacyPolicy() {
   const location = useLocation();

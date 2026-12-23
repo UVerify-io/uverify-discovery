@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import Fingerprint from '../components/Fingerprint';
 
 interface StepProps {
@@ -50,6 +51,12 @@ export default function Explanation() {
           title="Share a permanent proof link"
           description="Anyone can verify by dragging the file onto the certificate page. The metadata lives fully on-chain, readable by any validator. No account, no login, forever verifiable."
         />
+        <Link
+          to="/fingerprint"
+          className="inline-block text-sm font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-4 h-xs:text-xs"
+        >
+          See it in action or look up a fingerprint &rarr;
+        </Link>
       </div>
     </div>
   );

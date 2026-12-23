@@ -79,6 +79,7 @@ export default function Features() {
           items={[
             'White-label your own certificate UI with full branding control',
             'Build on UVerify as a platform and earn fees when others use your templates',
+            'Bind a KERI identity to your wallet, so people can see who issued a certificate',
             'Fee sponsorship available for eligible organizations',
             'Batch issuance: 500 diplomas for ~4 ADA total',
             'Built on Cardano: open, auditable, and permanent',
@@ -89,9 +90,11 @@ export default function Features() {
           title="Developer-Friendly"
           accent="border-cyan-400/20"
           items={[
-            'Public REST API: no key, no rate limits',
+            'Public REST API: no key needed, free and unlimited lookups',
             'SDKs for TypeScript, Python, and Java',
             'Custom UI templating engine for any certificate design',
+            'Short share links with preview cards for social media',
+            'Turn certificates into CIP-68 NFTs',
             'Fully open source: self-host the entire stack',
           ]}
         />

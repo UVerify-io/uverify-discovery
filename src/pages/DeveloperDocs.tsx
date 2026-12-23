@@ -116,7 +116,7 @@ export default function DeveloperDocs() {
         Build on UVerify
       </h1>
       <p className="text-white/45 text-sm mb-8 text-center h-xs:mb-4 h-xs:text-xs">
-        Open source. No API key. No rate limits. Start in minutes.
+        Open source. No API key. Free lookups. Start in minutes.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-6">
@@ -148,7 +148,7 @@ export default function DeveloperDocs() {
           icon={<ServerIcon />}
           title="Self-Host"
           items={[
-            'Backend: open-source NestJS',
+            'Backend: open-source Java and Spring Boot',
             'Frontend: open-source React',
             'Docker + docker-compose setup',
             'Full environment variable guide',
@@ -166,6 +166,22 @@ export default function DeveloperDocs() {
           className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-sm font-semibold transition-all duration-200"
         >
           Read the docs
+        </a>
+        <a
+          href="https://docs.uverify.io/sandbox"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/12 text-sm font-semibold transition-all duration-200 text-white/75"
+        >
+          Local sandbox
+        </a>
+        <a
+          href="https://github.com/UVerify-io/uverify-claude-skill"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/12 text-sm font-semibold transition-all duration-200 text-white/75"
+        >
+          Claude skill
         </a>
         <a
           href="https://github.com/UVerify-io"

@@ -316,3 +316,27 @@ body {
   --color-purple-900: 86 37 126;
   --color-purple-950: 57 14 93;
 }
+
+/* ── Fingerprint page ────────────────────────────────────────────────────── */
+@keyframes fingerprint-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.fingerprint-progress {
+  animation: fingerprint-progress 3s cubic-bezier(0.4, 0, 0.3, 1) forwards;
+}
+@keyframes fingerprint-check {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+.fingerprint-check {
+  stroke-dasharray: 30;
+  animation: fingerprint-check 0.45s ease-out forwards;
+}
+@keyframes fingerprint-flow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.fingerprint-flow {
+  animation: fingerprint-flow 0.55s ease-in-out infinite;
+}

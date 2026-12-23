@@ -75,7 +75,7 @@ const ShieldIcon = () => (
   </svg>
 );
 
-const PlusCircleIcon = () => (
+const ReceiptIcon = () => (
   <svg
     className="w-7 h-7"
     viewBox="0 0 24 24"
@@ -85,9 +85,10 @@ const PlusCircleIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <circle cx="12" cy="12" r="10" />
-    <line x1="12" y1="8" x2="12" y2="16" />
+    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <line x1="8" y1="8" x2="16" y2="8" />
     <line x1="8" y1="12" x2="16" y2="12" />
+    <line x1="8" y1="16" x2="12" y2="16" />
   </svg>
 );
 
@@ -187,20 +188,23 @@ export default function UseCases() {
           description="Anchor private or consortium blockchain states on Cardano. External auditors verify Merkle proofs without accessing the private chain."
           href="https://docs.uverify.io/use-cases/private-chain-attestations"
         />
-        <a
-          href="https://docs.uverify.io/use-cases"
-          target="_blank"
-          rel="noreferrer"
-          className="group flex flex-col items-center justify-center p-5 rounded-2xl border border-dashed border-white/20 hover:border-white/35 hover:bg-black/30 transition-all duration-300 h-xs:p-3"
-        >
-          <span className="mb-2 text-white/30 group-hover:text-white/60 transition-colors">
-            <PlusCircleIcon />
-          </span>
-          <span className="text-sm text-white/35 group-hover:text-white/65 text-center transition-colors h-xs:text-xs">
-            Explore more use cases in the docs
-          </span>
-        </a>
+        <UseCaseCard
+          icon={<ReceiptIcon />}
+          title="Agent Receipts"
+          tag="AI"
+          description="When an AI agent buys something, UVerify records which legal terms it accepted and for which transaction. Readable by people and machines."
+          href="https://docs.uverify.io/templates/built-in#agentreceipt"
+        />
       </div>
+
+      <a
+        href="https://docs.uverify.io/use-cases"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-6 text-sm text-white/60 hover:text-white/90 transition-colors duration-200 underline underline-offset-4 h-xs:mt-3"
+      >
+        Explore more use cases in the docs &rarr;
+      </a>
     </div>
   );
 }

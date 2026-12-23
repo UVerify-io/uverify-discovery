@@ -14,6 +14,7 @@ export async function loader() {
 
   const staticPages: SitemapEntry[] = [
     { loc: '/', changefreq: 'weekly', priority: '1.0' },
+    { loc: '/fingerprint/', changefreq: 'monthly', priority: '0.9' },
     { loc: '/blog', changefreq: 'weekly', priority: '0.8' },
     { loc: '/terms-of-use', changefreq: 'monthly', priority: '0.3' },
     { loc: '/privacy-policy', changefreq: 'monthly', priority: '0.3' },

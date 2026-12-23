@@ -2,9 +2,39 @@
 
 > UVerify is an open-source document notarization and certificate platform built on the Cardano blockchain. It records SHA-256 fingerprints of documents on-chain without ever seeing the file itself, and renders verifiable certificate pages as interactive decentralized applications.
 
+## Verify a file or text
+
+No account, wallet or API key is needed.
+
+1. Calculate the SHA-256 hash of the exact file bytes, or of the text encoded as UTF-8. Write it as 64 lowercase hex characters. The API does not find uppercase hashes.
+2. Request `GET https://api.uverify.io/api/v1/verify/{hash}`.
+3. HTTP 200 returns a JSON array with one entry per certificate for this hash. HTTP 404 means that no certificate exists.
+4. Link people to `https://app.uverify.io/verify/{hash}`.
+
+Example: the text `Hello World` has the hash `a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e`. The first entry of the response, shortened:
+
+```json
+[
+  {
+    "hash": "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e",
+    "transactionHash": "183934aa185b14c47e0dc4af34928ecf44e88d21e7248175ad357fef2e25a7ee",
+    "blockNumber": 11753105,
+    "creationTime": 1745006677000,
+    "issuer": "addr1vx5sntqjtgyxqhxrgk9tusxn4d4l779p6vupgnhcw8qng5s9vk2c6",
+    "metadata": "{\"comment\":\"This is the first UVerify mainnet certificate\"}"
+  }
+]
+```
+
+- `creationTime` is a Unix timestamp in milliseconds.
+- `metadata` is a JSON string and has to be parsed separately.
+- `issuer` is the wallet address that signed the certificate. Anyone can certify any hash, so compare the issuer with the address you expect.
+- Lookups (GET) have no rate limit. Write requests (POST) are limited to 200 per minute and IP address on the public instance.
+
 ## Product
 
 - [Web App](https://app.uverify.io): Drag-and-drop notarization and verification — no code required
+- [Fingerprint Lookup](https://uverify.io/fingerprint/): Animated explainer. Enter text, a file or a known hash, or link to it with `?hash={hash}`
 - [API](https://api.uverify.io/api/v1): Public REST API for programmatic notarization and verification, no API key required
 - [Documentation](https://docs.uverify.io): Full developer and platform documentation
 
@@ -15,6 +45,7 @@
 - [Legal Documents](https://docs.uverify.io/use-cases/legal-documents): Tamper-proof notarization of contracts and legal files
 - [Connected Goods](https://docs.uverify.io/use-cases/connected-goods): NFC-linked certificates for physical items
 - [Pet Necklace](https://docs.uverify.io/use-cases/pet-necklace): Privacy-split pattern — on-chain hash combined with NFC chip data
+- [Agent Receipts](https://docs.uverify.io/templates/built-in#agentreceipt): Records which legal terms an AI agent accepted for a transaction (Legal Context Protocol)
 - [Private Chain Attestations](https://docs.uverify.io/use-cases/private-chain-attestations): Anchoring private chain state to a public blockchain
 
 ## SDK
@@ -28,9 +59,15 @@
 - [How It Works](https://docs.uverify.io/concepts): Core concepts — hash-not-file, certificate as a dapp, fee system
 - [UVerify as a Platform](https://docs.uverify.io/platform): Bootstrap Datum, white-labelling, fee sponsorship
 - [Custom Templates](https://docs.uverify.io/templates): Build your own certificate UI with @uverify/cli
+- [Update Policies](https://docs.uverify.io/templates/update-policies): Controls which certificates count when the same hash is certified more than once
+- [Share Links & Previews](https://docs.uverify.io/short-links): Short links at go.uverify.io and social preview cards
+- [Identity & Credentials](https://docs.uverify.io/identity): Binds a KERI identity to a Cardano wallet, so a certificate can be traced to its issuer
+- [Local Sandbox](https://docs.uverify.io/sandbox): Complete UVerify stack on a local Cardano devnet
 - [Extensions](https://docs.uverify.io/extensions): Tokenizable certificates, fractionized certificates
 - [Self-Hosting](https://docs.uverify.io/self-hosting): Run the full stack yourself — both backend and frontend are open source
 - [Pricing](https://docs.uverify.io/pricing): Fee structure and sponsorship options
+- [Claude Skill](https://github.com/UVerify-io/uverify-claude-skill): Teaches Claude Code how to build with the UVerify SDK and API
+- [Full Documentation as Text](https://docs.uverify.io/llms-full.txt): All documentation pages in one file
 - [API Docs](https://docs.uverify.io/api-docs): Interactive Swagger reference
 
 ## Community

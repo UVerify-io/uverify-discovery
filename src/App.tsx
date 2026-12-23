@@ -11,8 +11,57 @@ import UseCases from './pages/UseCases';
 import Logo from './assets/uverify.svg';
 import Button from './components/Button';
 import { Link } from 'react-router';
+import type { MetaFunction } from 'react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getAllPosts } from './lib/blog.server';
+import { pageMeta, SITE_URL } from './lib/siteMeta';
+
+const DESCRIPTION =
+  'UVerify records tamper-proof fingerprints of verifiable products, laboratory reports, digital product passports, agent receipts or any other document that needs file integrity on Cardano. Every certificate is a fully interactive decentralized app: shareable, instantly verifiable, and permanent.';
+
+export const meta: MetaFunction = () => [
+  ...pageMeta({
+    title: 'UVerify | Prove authenticity. Forever.',
+    description: DESCRIPTION,
+    path: '/',
+  }),
+  {
+    'script:ld+json': {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'UVerify',
+          url: SITE_URL,
+          logo: `${SITE_URL}/uverify.png`,
+          email: 'hello@uverify.io',
+          sameAs: [
+            'https://github.com/UVerify-io',
+            'https://x.com/uvfyhq',
+            'https://www.linkedin.com/company/uverify-io',
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'UVerify',
+          url: SITE_URL,
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+        {
+          '@type': 'WebApplication',
+          name: 'UVerify',
+          url: 'https://app.uverify.io',
+          description: DESCRIPTION,
+          applicationCategory: 'SecurityApplication',
+          operatingSystem: 'Any',
+          softwareHelp: 'https://docs.uverify.io',
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+      ],
+    },
+  },
+];
 
 // Teaser cards only use post-specific covers; the generic /og-image.png
 // fallback some posts declare would read as a stale brand placeholder
