@@ -65,13 +65,13 @@ export default function About() {
             href="https://app.uverify.io"
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl bg-white px-5 py-2.5 text-base font-semibold text-slate-900 hover:bg-white/85 transition duration-200"
+            className="inline-flex items-center justify-center w-38 h-12 rounded-xl border border-white bg-white text-base font-semibold text-slate-900 hover:bg-white/85 transition duration-200"
           >
             Certify a file
           </a>
           <a
             href="#fingerprint"
-            className="rounded-xl border border-white/40 bg-white/10 px-5 py-2.5 text-base font-semibold text-white hover:bg-white/20 transition duration-200"
+            className="inline-flex items-center justify-center w-38 h-12 rounded-xl border border-white/40 bg-white/10 text-base font-semibold text-white hover:bg-white/20 transition duration-200"
           >
             Verify a file
           </a>
@@ -106,7 +106,7 @@ export default function About() {
         aria-label="Try the fingerprint lookup"
         className="block flex-shrink-0 w-44 aspect-[678/792] lg:w-80 h-xs:hidden"
       >
-        <LivingFingerprint fingerprint={DEMO_FINGERPRINT} mood="ready" />
+        <LivingFingerprint fingerprint={DEMO_FINGERPRINT} mood="ready" glass />
       </a>
     </div>
   );

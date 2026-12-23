@@ -374,6 +374,8 @@ body {
   fill: rgb(3 30 48 / 0.85);
   transition: fill 0.45s;
 }
+.living-fingerprint-edge { stroke: rgb(255 255 255 / 0.55); }
+.living-fingerprint-glass .living-fingerprint-text { fill: rgb(228 251 255 / 0.92); }
 .living-fingerprint-idle .living-fingerprint-ridge-line { stroke: rgb(74 116 146); }
 .living-fingerprint-idle .living-fingerprint-text { fill: rgb(214 240 255 / 0.6); }
 .living-fingerprint-absorbing { transform: scale(1.06); }

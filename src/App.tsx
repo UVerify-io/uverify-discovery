@@ -231,9 +231,9 @@ export default function App({
           <img
             src={Logo}
             alt="UVerify Logo"
-            className="w-8 h-8 md:w-9 md:h-9 h-xs:w-7 h-xs:h-7"
+            className="w-10 h-10 md:w-12 md:h-12 h-xs:w-8 h-xs:h-8"
           />
-          <p className="font-bold text-sm text-white uppercase tracking-wide">
+          <p className="font-bold text-base md:text-lg text-white uppercase tracking-wide">
             UVerify
           </p>
         </div>
@@ -242,7 +242,7 @@ export default function App({
           <Link
             to="/blog"
             title="Blog"
-            className="flex items-center gap-1.5 border border-cyan-400/40 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 px-3 py-1.5 text-sm font-medium text-white/90 transition-all duration-200"
+            className="flex items-center justify-center gap-1.5 h-10 md:w-28 border border-cyan-400/40 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 px-3.5 text-sm font-medium text-white/90 transition-all duration-200"
           >
             <svg
               className="w-4 h-4"
@@ -266,7 +266,7 @@ export default function App({
             target="_blank"
             rel="noreferrer"
             title="Discord"
-            className="flex items-center gap-1.5 border border-purple-400/40 rounded-xl bg-purple-500/15 hover:bg-purple-500/30 px-3 py-1.5 text-sm font-medium text-white/90 transition-all duration-200"
+            className="flex items-center justify-center gap-1.5 h-10 md:w-28 border border-purple-400/40 rounded-xl bg-purple-500/15 hover:bg-purple-500/30 px-3.5 text-sm font-medium text-white/90 transition-all duration-200"
           >
             <DiscordIcon />
             <span className="hidden md:inline">Discord</span>
@@ -275,7 +275,7 @@ export default function App({
             href="https://app.uverify.io"
             target="_blank"
             rel="noreferrer"
-            className="border border-[#FFFFFF40] rounded-xl bg-white/30 hover:bg-white/45 px-4 py-2 text-base font-medium text-white transition duration-200"
+            className="flex items-center justify-center h-10 md:w-28 border border-[#FFFFFF40] rounded-xl bg-white/30 hover:bg-white/45 px-3.5 text-sm font-medium text-white transition duration-200"
           >
             Launch App
           </a>
