@@ -14,6 +14,7 @@ import {
   sha256Hex,
 } from '../lib/fingerprint';
 import LivingFingerprint, { type Mood } from './LivingFingerprint';
+import { trackEvent } from '../lib/analytics';
 
 
 const TYPING_INTERVAL_MS = 90;
@@ -462,7 +463,10 @@ export default function FingerprintTool() {
           <a
             ref={verifyLink}
             href={certificateUrl(fingerprint)}
-            className={`${verifyClasses} border-cyan-300/60 bg-cyan-500/40 hover:bg-cyan-500/60 text-white`}
+            // matomo_ignore keeps the fingerprint in this URL out of the
+            // statistics. The click is counted without it instead.
+            onClick={() => trackEvent('Fingerprint lookup', 'Verify')}
+            className={`${verifyClasses} matomo_ignore border-cyan-300/60 bg-cyan-500/40 hover:bg-cyan-500/60 text-white`}
           >
             Verify
           </a>

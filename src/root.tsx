@@ -20,6 +20,7 @@ export default function Root() {
             __html: `
               var _paq = window._paq = window._paq || [];
               _paq.push(['disableCookies']);
+              if (/[?&]hash=/.test(location.search)) _paq.push(['setCustomUrl', location.origin + location.pathname + '?hash=redacted']);
               _paq.push(['trackPageView']);
               _paq.push(['enableLinkTracking']);
               (function() {
