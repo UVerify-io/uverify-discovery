@@ -5,7 +5,7 @@ const STEPS = [
   {
     title: 'Take the fingerprint',
     description:
-      'Your browser calculates it from your file or text. Nothing is uploaded.',
+      'Your browser calculates it from your file or text. The file itself is never uploaded.',
   },
   {
     title: 'Sign one transaction',
@@ -21,7 +21,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <div className="w-11/12 lg:w-9/12 max-w-6xl py-2">
+    <div className="w-11/12 xl:w-9/12 max-w-6xl py-2">
       <h1 className="text-3xl md:text-4xl font-extrabold mb-2 text-center h-xs:text-xl">
         How it works
       </h1>

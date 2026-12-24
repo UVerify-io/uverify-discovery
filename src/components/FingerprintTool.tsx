@@ -14,14 +14,24 @@ import {
   sha256Hex,
 } from '../lib/fingerprint';
 import LivingFingerprint, { type Mood } from './LivingFingerprint';
+import ShareLink from './ShareLink';
 import { trackEvent } from '../lib/analytics';
-
 
 const TYPING_INTERVAL_MS = 90;
 const SCRAMBLE_FRAMES = 40;
 const SCRAMBLE_INTERVAL_MS = 40;
 // Keep in sync with the duration of .fingerprint-progress in index.css
 const CALCULATION_MS = 3000;
+
+const VERIFIED_MS = 4000;
+
+const EXAMPLE_FILE_NAMES = [
+  'thesis.pdf',
+  'contract.pdf',
+  'source_code.zip',
+  'carbon_report.pdf',
+  'lab_report.xml',
+];
 
 const MAX_FLYING_CHARACTERS = 28;
 
@@ -30,8 +40,11 @@ type Stage = 'typing' | 'hashing' | 'calculating' | 'verified' | 'live';
 const wait = (milliseconds: number) =>
   new Promise((resolve) => setTimeout(resolve, milliseconds));
 
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function flyCharacters(characters: string, from: Element, to: Element) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (prefersReducedMotion()) return;
   const start = from.getBoundingClientRect();
   const end = to.getBoundingClientRect();
   Array.from(characters)
@@ -105,7 +118,7 @@ const FileIcon = ({ className }: { className: string }) => (
 );
 
 const boxClasses =
-  'w-full h-28 md:h-48 rounded-2xl border bg-black/25 backdrop-blur-sm transition-all duration-300';
+  'w-full h-28 lg:h-48 rounded-2xl border bg-black/25 backdrop-blur-sm transition-all duration-300';
 const fieldClasses = `${boxClasses} block resize-none p-4 text-white placeholder:text-white/40 outline-none focus:border-cyan-400/60 focus:bg-black/35`;
 const verifyClasses =
   'relative overflow-hidden inline-flex items-center justify-center gap-2 min-w-56 rounded-xl border px-8 py-3 text-base font-semibold transition-all duration-300';
@@ -215,7 +228,7 @@ export default function FingerprintTool() {
         scrollIntoView();
         return;
       }
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (prefersReducedMotion()) {
         goLive();
         return;
       }
@@ -270,7 +283,7 @@ export default function FingerprintTool() {
       await wait(CALCULATION_MS);
       if (cancelled) return;
       setStage('verified');
-      await wait(2500);
+      await wait(VERIFIED_MS);
       if (!cancelled) goLive();
     }
 
@@ -332,61 +345,74 @@ export default function FingerprintTool() {
         enterFile(file);
       }}
     >
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-8 items-center">
-        <div ref={contentBox}>
-          <label
-            htmlFor="fingerprint-content"
-            className="block text-sm font-semibold mb-2 text-white/80"
-          >
-            Text or file
-          </label>
-          {enteredByFingerprint ? (
-            <button
-              type="button"
-              onClick={() => {
-                reset();
-                requestAnimationFrame(() => contentField.current?.focus());
-              }}
-              title="Enter text or a file instead"
-              className={`${boxClasses} flex flex-col items-center justify-center gap-3 border-dashed border-white/20 text-white/45 hover:text-white/70 cursor-pointer`}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 lg:gap-8 items-center">
+        <div>
+          <div ref={contentBox}>
+            <label
+              htmlFor="fingerprint-content"
+              className="block text-sm font-semibold mb-2 text-white/80"
             >
-              <FileIcon className="w-10 h-10" />
-              <span className="text-sm">Some file whose fingerprint is:</span>
-            </button>
-          ) : fileName !== null ? (
-            <div
-              className={`${boxClasses} flex flex-col items-center justify-center gap-2 border-white/25 px-4`}
-            >
-              <FileIcon className="w-10 h-10 text-cyan-300/80" />
-              <span className="text-sm max-w-full truncate">{fileName}</span>
+              Text or file
+            </label>
+            {enteredByFingerprint ? (
               <button
                 type="button"
-                onClick={reset}
-                className="text-xs text-white/55 hover:text-white underline underline-offset-4 cursor-pointer"
+                onClick={() => {
+                  reset();
+                  requestAnimationFrame(() => contentField.current?.focus());
+                }}
+                title="Enter text or a file instead"
+                className={`${boxClasses} flex flex-col items-center justify-center gap-3 border-dashed border-white/20 text-white/45 hover:text-white/70 cursor-pointer`}
               >
-                Remove
+                <FileIcon className="w-10 h-10" />
+                <span className="text-sm">Some file whose fingerprint is:</span>
               </button>
-            </div>
-          ) : (
-            <textarea
-              id="fingerprint-content"
-              ref={contentField}
-              value={text}
-              readOnly={!isLive}
-              onFocus={() => {
-                if (!isLive) goLive();
-              }}
-              onChange={(event) => {
-                const { value } = event.target;
-                const typed = value.startsWith(text)
-                  ? value.slice(text.length)
-                  : '';
-                enterText(value, typed);
-              }}
-              placeholder={isLive ? 'Type text or drop a file here' : ''}
-              className={`${fieldClasses} border-white/25 text-base`}
-            />
-          )}
+            ) : fileName !== null ? (
+              <div
+                className={`${boxClasses} flex flex-col items-center justify-center gap-2 border-white/25 px-4`}
+              >
+                <FileIcon className="w-10 h-10 text-cyan-300/80" />
+                <span className="text-sm max-w-full truncate">{fileName}</span>
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="text-xs text-white/55 hover:text-white underline underline-offset-4 cursor-pointer"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <textarea
+                id="fingerprint-content"
+                ref={contentField}
+                value={text}
+                readOnly={!isLive}
+                onFocus={() => {
+                  if (!isLive) goLive();
+                }}
+                onChange={(event) => {
+                  const { value } = event.target;
+                  const typed = value.startsWith(text)
+                    ? value.slice(text.length)
+                    : '';
+                  enterText(value, typed);
+                }}
+                placeholder={isLive ? 'Type text or drop a file here' : ''}
+                className={`${fieldClasses} border-white/25 text-base`}
+              />
+            )}
+          </div>
+          <div className="mt-3 lg:h-20">
+            <p className="mb-2 text-xs text-white/60">For example</p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-white/60">
+              {EXAMPLE_FILE_NAMES.map((name) => (
+                <li key={name} className="flex items-center gap-1">
+                  <FileIcon className="h-3.5 w-3.5 text-cyan-300/60" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div
@@ -399,39 +425,52 @@ export default function FingerprintTool() {
           />
         </div>
 
-        <div ref={fingerprintBox}>
-          <label
-            htmlFor="fingerprint-hash"
-            className="block text-sm font-semibold mb-2 text-white/80"
-          >
-            Fingerprint
-          </label>
-          <textarea
-            id="fingerprint-hash"
-            value={fingerprintInput}
-            readOnly={!isLive}
-            spellCheck={false}
-            autoCapitalize="off"
-            autoCorrect="off"
-            onFocus={() => {
-              if (!isLive) goLive();
-            }}
-            onChange={(event) => enterFingerprint(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key !== 'Enter') return;
-              event.preventDefault();
-              verifyLink.current?.click();
-            }}
-            placeholder={isLive ? 'Or paste a fingerprint here' : ''}
-            aria-describedby="fingerprint-hint"
-            className={`${fieldClasses} font-mono text-base leading-7 break-all ${
-              stage === 'verified'
-                ? 'border-green-400/70'
-                : fingerprint
-                  ? 'border-cyan-400/50'
-                  : 'border-white/25'
-            }`}
-          />
+        <div>
+          <div ref={fingerprintBox}>
+            <label
+              htmlFor="fingerprint-hash"
+              className="block text-sm font-semibold mb-2 text-white/80"
+            >
+              Fingerprint
+            </label>
+            <textarea
+              id="fingerprint-hash"
+              value={fingerprintInput}
+              readOnly={!isLive}
+              spellCheck={false}
+              autoCapitalize="off"
+              autoCorrect="off"
+              onFocus={() => {
+                if (!isLive) goLive();
+              }}
+              onChange={(event) => enterFingerprint(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                verifyLink.current?.click();
+              }}
+              placeholder={isLive ? 'Or paste a fingerprint here' : ''}
+              aria-describedby="fingerprint-hint"
+              className={`${fieldClasses} font-mono text-base leading-7 break-all ${
+                stage === 'verified'
+                  ? 'border-green-400/70'
+                  : fingerprint
+                    ? 'border-cyan-400/50'
+                    : 'border-white/25'
+              }`}
+            />
+          </div>
+          <div className="mt-3 lg:h-20">
+            <p className="mb-2 text-xs text-white/60">Short link to share</p>
+            <ShareLink
+              fingerprint={
+                stage === 'verified' ? DEMO_FINGERPRINT : fingerprint
+              }
+              isKnownCertificate={
+                stage === 'verified' || fingerprint === DEMO_FINGERPRINT
+              }
+            />
+          </div>
         </div>
       </div>
 

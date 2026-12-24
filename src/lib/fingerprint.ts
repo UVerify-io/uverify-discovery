@@ -32,3 +32,36 @@ export function isFingerprint(input: string): boolean {
 export function certificateUrl(fingerprint: string): string {
   return `https://app.uverify.io/verify/${fingerprint}`;
 }
+
+const BASE62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+
+/**
+ * Short link without the scheme. The code must stay in sync with
+ * shortCodeFromHash in uverify-ui and ShortCode in uverify-backend.
+ */
+export function shortLink(fingerprint: string): string {
+  let value = BigInt(`0x${fingerprint.slice(0, 16)}`) >> 5n;
+  let code = '';
+  for (let digit = 0; digit < 10; digit++) {
+    code = BASE62[Number(value % 62n)] + code;
+    value /= 62n;
+  }
+  return `go.uverify.io/${code}`;
+}
+
+/** Returns null if the API gives no clear answer. */
+export async function isCertified(
+  fingerprint: string,
+  signal: AbortSignal,
+): Promise<boolean | null> {
+  try {
+    const response = await fetch(
+      `https://api.uverify.io/api/v1/verify/${fingerprint}`,
+      { signal },
+    );
+    if (response.status === 404) return false;
+    return response.ok ? true : null;
+  } catch {
+    return null;
+  }
+}

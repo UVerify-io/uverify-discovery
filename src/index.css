@@ -342,7 +342,10 @@ body {
   color: rgb(159 255 249);
   text-shadow: 0 0 12px rgb(29 227 228 / 0.9);
 }
+/* Decoration only. Its invisible scan beam and glow reach over neighbouring
+   buttons and must not catch their clicks. */
 .living-fingerprint {
+  pointer-events: none;
   --print-color: 80 248 243;
   --print-light: 165 255 250;
   position: relative;
