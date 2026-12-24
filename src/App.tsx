@@ -2,12 +2,10 @@ import About from './pages/About';
 import BlogTeaser, { type TeaserPost } from './pages/BlogTeaser';
 import Contact from './pages/Contact';
 import DeveloperDocs from './pages/DeveloperDocs';
-import Explanation from './pages/Explanation';
 import Features from './pages/Features';
-import PathChooser from './pages/PathChooser';
 import Roadmap from './pages/Roadmap';
 import Statistics from './pages/Statistics';
-import TryIt from './pages/TryIt';
+import HowItWorks from './pages/HowItWorks';
 import UseCases from './pages/UseCases';
 import Logo from './assets/uverify.svg';
 import { Link } from 'react-router';
@@ -100,9 +98,7 @@ export async function clientLoader() {
 
 const SLIDES = [
   { id: 'about',       label: 'Home',          bg: 'bg-main-gradient',        anim: '' },
-  { id: 'path-chooser',label: 'Start Here',    bg: 'bg-path-gradient',        anim: 'anim-scale' },
-  { id: 'explanation', label: 'How It Works',  bg: 'bg-explanation-gradient', anim: 'anim-deep' },
-  { id: 'fingerprint', label: 'Try It',        bg: 'bg-path-gradient',        anim: 'anim-soft' },
+  { id: 'fingerprint', label: 'How It Works',  bg: 'bg-path-gradient',        anim: 'anim-soft' },
   { id: 'statistics',  label: 'Live Stats',    bg: 'bg-dark-gradient',        anim: 'anim-scale' },
   { id: 'use-cases',   label: 'Use Cases',     bg: 'bg-ocean-gradient',       anim: 'anim-rise' },
   { id: 'features',    label: 'Features',      bg: 'bg-features-gradient',    anim: 'anim-deep' },
@@ -135,9 +131,7 @@ export default function App({
   const slideContents = useMemo(
     () => [
       <About />,
-      <PathChooser />,
-      <Explanation />,
-      <TryIt />,
+      <HowItWorks />,
       <Statistics />,
       <UseCases />,
       <Features />,

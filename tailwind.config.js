@@ -46,16 +46,10 @@ export default {
           'linear-gradient(160deg, rgb(3 8 18), rgb(var(--color-blue-950)))',
         ].join(', '),
 
-        // PATH CHOOSER: deep blue glow from center-top
+        // HOW IT WORKS: deep blue glow from center-top
         'path-gradient': [
           'radial-gradient(ellipse 80% 65% at 65% 18%, rgb(var(--color-blue-700) / 0.38) 0%, transparent 60%)',
           'linear-gradient(160deg, rgb(3 8 18), rgb(var(--color-blue-950)))',
-        ].join(', '),
-
-        // HOW IT WORKS: green aurora from the right
-        'explanation-gradient': [
-          'radial-gradient(ellipse 62% 78% at 88% 55%, rgb(var(--color-green-700) / 0.32) 0%, transparent 58%)',
-          'linear-gradient(160deg, rgb(3 8 18), rgb(var(--color-green-950) / 0.5))',
         ].join(', '),
 
         // STATISTICS: minimal depth — very dark with a quiet blue core

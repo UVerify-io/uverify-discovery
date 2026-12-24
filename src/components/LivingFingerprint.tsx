@@ -5,7 +5,6 @@ export type Mood = 'idle' | 'absorbing' | 'ready' | 'scanning' | 'verified';
 interface LivingFingerprintProps {
   fingerprint: string;
   mood: Mood;
-  glass?: boolean;
 }
 
 const TEXT_REPEATS = 3;
@@ -63,7 +62,6 @@ function ridgeText(fingerprint: string, ridge: number): string {
 export default function LivingFingerprint({
   fingerprint,
   mood,
-  glass = false,
 }: LivingFingerprintProps) {
   const svg = useRef<SVGSVGElement>(null);
   // The hero and the lookup both show a print, so the SVG ids must differ
@@ -120,7 +118,7 @@ export default function LivingFingerprint({
 
   return (
     <div
-      className={`living-fingerprint living-fingerprint-${mood} ${glass ? 'living-fingerprint-glass' : ''}`}
+      className={`living-fingerprint living-fingerprint-${mood}`}
       aria-hidden="true"
     >
       <span className="living-fingerprint-ripple" />
@@ -152,43 +150,51 @@ export default function LivingFingerprint({
             <stop offset="0" stopColor="white" stopOpacity="0" />
             <stop offset="1" stopColor="white" stopOpacity="0.95" />
           </linearGradient>
-          {glass && (
-            <>
-              <linearGradient
-                id={`${id}-glass`}
-                gradientUnits="userSpaceOnUse"
-                x1="150"
-                y1="130"
-                x2="640"
-                y2="880"
-              >
-                <stop offset="0" stopColor="#a5fffa" stopOpacity="0.46" />
-                <stop offset="0.55" stopColor="#50f8f3" stopOpacity="0.27" />
-                <stop offset="1" stopColor="#1de3e4" stopOpacity="0.2" />
-              </linearGradient>
-              {/* Hides everything but the outer edge of each ridge, which
+          <linearGradient
+            id={`${id}-glass`}
+            gradientUnits="userSpaceOnUse"
+            x1="150"
+            y1="130"
+            x2="640"
+            y2="880"
+          >
+            <stop
+              className="living-fingerprint-glass-light"
+              offset="0"
+              stopOpacity="0.46"
+            />
+            <stop
+              className="living-fingerprint-glass-base"
+              offset="0.55"
+              stopOpacity="0.27"
+            />
+            <stop
+              className="living-fingerprint-glass-base"
+              offset="1"
+              stopOpacity="0.2"
+            />
+          </linearGradient>
+          {/* Hides everything but the outer edge of each ridge, which
                   leaves a thin border like the one on the glass buttons */}
-              <mask
-                id={`${id}-edge`}
-                maskUnits="userSpaceOnUse"
-                x="50"
-                y="106"
-                width="678"
-                height="792"
-              >
-                <rect x="50" y="106" width="678" height="792" fill="white" />
-                {RIDGES.map(({ path }) => (
-                  <path
-                    key={path}
-                    className="living-fingerprint-ridge"
-                    style={{ strokeWidth: 30 }}
-                    d={path}
-                    stroke="black"
-                  />
-                ))}
-              </mask>
-            </>
-          )}
+          <mask
+            id={`${id}-edge`}
+            maskUnits="userSpaceOnUse"
+            x="50"
+            y="106"
+            width="678"
+            height="792"
+          >
+            <rect x="50" y="106" width="678" height="792" fill="white" />
+            {RIDGES.map(({ path }) => (
+              <path
+                key={path}
+                className="living-fingerprint-ridge"
+                style={{ strokeWidth: 30 }}
+                d={path}
+                stroke="black"
+              />
+            ))}
+          </mask>
         </defs>
         {RIDGES.map(({ ring, path }, ridge) => (
           <path
@@ -197,22 +203,21 @@ export default function LivingFingerprint({
             className="living-fingerprint-ridge living-fingerprint-ridge-line"
             style={{
               transitionDelay: `${ring * 50}ms`,
-              ...(glass && { stroke: `url(#${id}-glass)` }),
+              stroke: `url(#${id}-glass)`,
             }}
             d={path}
           />
         ))}
-        {glass && (
-          <g mask={`url(#${id}-edge)`}>
-            {RIDGES.map(({ path }) => (
-              <path
-                key={path}
-                className="living-fingerprint-ridge living-fingerprint-edge"
-                d={path}
-              />
-            ))}
-          </g>
-        )}
+        <g mask={`url(#${id}-edge)`}>
+          {RIDGES.map(({ ring, path }) => (
+            <path
+              key={path}
+              className="living-fingerprint-ridge living-fingerprint-edge"
+              style={{ transitionDelay: `${ring * 50}ms` }}
+              d={path}
+            />
+          ))}
+        </g>
         <g mask={`url(#${id}-mask)`}>
           <rect
             className="living-fingerprint-beam"

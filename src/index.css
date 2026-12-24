@@ -344,6 +344,7 @@ body {
 }
 .living-fingerprint {
   --print-color: 80 248 243;
+  --print-light: 165 255 250;
   position: relative;
   width: 100%;
   height: 100%;
@@ -352,10 +353,10 @@ body {
 .living-fingerprint::before {
   content: '';
   position: absolute;
-  inset: 4%;
+  inset: -14%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(var(--print-color) / 0.28), transparent);
-  opacity: 0.4;
+  opacity: 0.75;
   transition: opacity 0.5s;
 }
 .living-fingerprint-ridge {
@@ -363,35 +364,33 @@ body {
   stroke-width: 34px;
   stroke-linecap: round;
 }
-.living-fingerprint-ridge-line {
-  stroke: rgb(var(--print-color));
-  transition: stroke 0.45s;
-}
+.living-fingerprint-ridge-line,
+.living-fingerprint-edge { transition: opacity 0.45s, stroke 0.45s; }
+.living-fingerprint-glass-light { stop-color: rgb(var(--print-light)); transition: stop-color 0.45s; }
+.living-fingerprint-glass-base { stop-color: rgb(var(--print-color)); transition: stop-color 0.45s; }
 .living-fingerprint-text {
   font-family: ui-monospace, monospace;
   font-size: 25px;
   font-weight: 700;
-  fill: rgb(3 30 48 / 0.85);
+  fill: rgb(228 251 255 / 0.92);
   transition: fill 0.45s;
 }
-.living-fingerprint-edge { stroke: rgb(165 255 250 / 0.7); }
-.living-fingerprint-glass > svg {
+.living-fingerprint-edge { stroke: rgb(var(--print-light) / 0.7); }
+.living-fingerprint > svg {
   overflow: visible;
   filter: drop-shadow(0 0 10px rgb(var(--print-color) / 0.35));
 }
-.living-fingerprint-glass::before {
-  inset: -14%;
-  opacity: 0.75;
-}
-.living-fingerprint-glass .living-fingerprint-text { fill: rgb(228 251 255 / 0.92); }
-.living-fingerprint-idle .living-fingerprint-ridge-line { stroke: rgb(74 116 146); }
-.living-fingerprint-idle .living-fingerprint-text { fill: rgb(214 240 255 / 0.6); }
+.living-fingerprint-idle::before { opacity: 0.3; }
+.living-fingerprint-idle .living-fingerprint-ridge-line,
+.living-fingerprint-idle .living-fingerprint-edge { opacity: 0.5; }
+.living-fingerprint-idle .living-fingerprint-text { fill: rgb(214 240 255 / 0.55); }
 .living-fingerprint-absorbing { transform: scale(1.06); }
 .living-fingerprint-absorbing::before,
 .living-fingerprint-scanning::before,
 .living-fingerprint-verified::before { opacity: 1; }
 .living-fingerprint-verified {
   --print-color: 45 221 162;
+  --print-light: 150 255 214;
   transform: scale(1.08);
 }
 .living-fingerprint-beam { opacity: 0; }

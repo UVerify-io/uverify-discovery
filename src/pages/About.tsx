@@ -106,7 +106,7 @@ export default function About() {
         aria-label="Try the fingerprint lookup"
         className="block flex-shrink-0 w-44 aspect-[678/792] lg:w-80 h-xs:hidden"
       >
-        <LivingFingerprint fingerprint={DEMO_FINGERPRINT} mood="ready" glass />
+        <LivingFingerprint fingerprint={DEMO_FINGERPRINT} mood="ready" />
       </a>
     </div>
   );

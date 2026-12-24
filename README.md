@@ -56,7 +56,7 @@ npm run deploy
 
 | Path | Description |
 |---|---|
-| `/` | Landing page (About, How It Works, Fingerprint Lookup, Stats, Use Cases, Features, Developer Docs, Roadmap, Contact) |
+| `/` | Landing page (About, How It Works with Fingerprint Lookup, Stats, Use Cases, Features, Developer Docs, Roadmap, Contact) |
 | `/?hash=<sha256>` | Landing page with the fingerprint lookup prefilled |
 | `/blog` | Blog index |
 | `/blog/<slug>` | Individual post |
