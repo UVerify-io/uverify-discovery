@@ -12,6 +12,8 @@ interface DonutChartProps {
   thickness?: number;
   hoveredLabel?: string | null;
   onHoverChange?: (label: string | null) => void;
+  centerText?: string;
+  centerCaption?: string;
 }
 
 function polarToCartesian(
@@ -30,6 +32,8 @@ export default function DonutChart({
   thickness = 48,
   hoveredLabel,
   onHoverChange,
+  centerText,
+  centerCaption = 'TOTAL',
 }: DonutChartProps) {
   const [internalHovered, setInternalHovered] = useState<string | null>(null);
   const activeLabel = hoveredLabel !== undefined ? hoveredLabel : internalHovered;
@@ -136,12 +140,12 @@ export default function DonutChart({
         textAnchor="middle"
         dominantBaseline="central"
         fill="white"
-        fontSize="30"
+        fontSize={centerText ? 26 : 30}
         fontWeight="bold"
         fontFamily="system-ui"
         style={{ pointerEvents: 'none' }}
       >
-        {total.toLocaleString('en-US')}
+        {centerText ?? total.toLocaleString('en-US')}
       </text>
       <text
         x={cx}
@@ -153,7 +157,7 @@ export default function DonutChart({
         fontFamily="system-ui"
         style={{ pointerEvents: 'none' }}
       >
-        TOTAL
+        {centerCaption}
       </text>
     </svg>
   );

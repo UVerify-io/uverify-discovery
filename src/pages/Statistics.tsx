@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import DonutChart from '../components/DonutChart';
 import {
+  LAST_KNOWN_CERTIFICATES,
   loadStatistics,
   type Statistics as StatisticsData,
 } from '../lib/statistics';
@@ -63,16 +64,40 @@ export default function Statistics() {
         Certified on Mainnet
       </h1>
       <p className="text-white/50 text-sm mb-8 text-center h-xs:mb-4">
-        Real-time UVerify usage statistics on Cardano mainnet
+        {isUnavailable
+          ? 'UVerify usage on Cardano mainnet'
+          : 'Real-time UVerify usage statistics on Cardano mainnet'}
       </p>
 
       {/* Reserved height matches the loaded chart layout so the spinner→chart
           swap does not shift the sections below it while the user scrolls */}
       <div className="w-full flex items-center justify-center min-h-[590px] md:min-h-[300px]">
         {isUnavailable ? (
-          <p className="text-white/60 text-sm text-center">
-            Live statistics are not available right now.
-          </p>
+          <div className="flex flex-col items-center gap-5 text-center">
+            <div className="pointer-events-none opacity-60">
+              <DonutChart
+                segments={[
+                  {
+                    label: 'Certificates',
+                    value: 1,
+                    color: CATEGORY_COLORS['Other'],
+                  },
+                ]}
+                size={260}
+                thickness={55}
+                centerText={LAST_KNOWN_CERTIFICATES.count}
+                centerCaption="CERTIFICATES"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-white/80">
+                As of {LAST_KNOWN_CERTIFICATES.date}
+              </p>
+              <p className="mt-1 text-sm text-white/60">
+                Live statistics are not available right now.
+              </p>
+            </div>
+          </div>
         ) : statistics === null ? (
           <div className="flex items-center gap-3 text-white/50">
             <svg

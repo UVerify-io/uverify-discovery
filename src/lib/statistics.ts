@@ -4,6 +4,12 @@ export interface Statistics {
   transactionFeesLovelace: number | null;
 }
 
+// Shown greyed out while the API does not answer. Update both values together.
+export const LAST_KNOWN_CERTIFICATES = {
+  count: '600,000+',
+  date: 'December 2026',
+};
+
 const STATISTIC_URL = 'https://api.uverify.io/api/v1/statistic';
 
 let pending: Promise<Statistics> | undefined;
