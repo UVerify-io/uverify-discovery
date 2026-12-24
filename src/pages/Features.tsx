@@ -115,7 +115,7 @@ export default function Features() {
             'Build on UVerify as a platform and earn fees when others use your templates',
             'Bind a KERI identity to your wallet, so people can see who issued a certificate',
             'Fee sponsorship available for eligible organizations',
-            'Batch issuance: about 40 certificates for 1 ADA',
+            'Batch issuance: up to 50 small certificates for about 1 ADA',
             'Built on Cardano: open, auditable, and permanent',
           ]}
         />
