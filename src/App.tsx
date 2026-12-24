@@ -159,17 +159,24 @@ export default function App({
 
       const observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSlide(index);
-            el.classList.add('section-visible');
-          }
+          if (entry.isIntersecting) el.classList.add('section-visible');
         },
         // root scoped to the scroll container; 15% visibility triggers the animation
         { threshold: 0.15, root: container },
       );
 
+      // The active dot belongs to the section on the middle line of the screen.
+      // Exactly one section crosses it, whatever the scroll direction.
+      const middleLineObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSlide(index);
+        },
+        { rootMargin: '-50% 0px', root: container },
+      );
+
       observer.observe(el);
-      observers.push(observer);
+      middleLineObserver.observe(el);
+      observers.push(observer, middleLineObserver);
     });
 
     return () => observers.forEach((o) => o.disconnect());
