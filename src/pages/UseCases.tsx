@@ -154,12 +154,18 @@ export default function UseCases() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full">
         <UseCaseCard
-          icon={<TagIcon />}
-          title="Pet Necklace"
-          tag="GDPR use case"
-          description="A lost-pet necklace reveals the owner's phone number only when the NFC chip and blockchain hash are combined. No database, no server, GDPR-safe."
-          href="https://docs.uverify.io/use-cases/pet-necklace"
-          highlight="Walkthrough on the Cardano community channel"
+          icon={<ScrollIcon />}
+          title="Academic Credentials"
+          description="Universities notarize diplomas via API. Graduates share a permanent URL. Employers verify instantly, no phone call, no account, forever."
+          href="https://docs.uverify.io/use-cases/academic-credentials"
+          highlight="Live on Cardano mainnet"
+        />
+        <UseCaseCard
+          icon={<ShieldIcon />}
+          title="Private Chain Attestations"
+          description="Anchor private or consortium blockchain states on Cardano. External auditors verify Merkle proofs without accessing the private chain."
+          href="https://docs.uverify.io/use-cases/private-chain-attestations"
+          highlight="Live on Cardano mainnet"
         />
         <UseCaseCard
           icon={<LinkIcon />}
@@ -170,23 +176,10 @@ export default function UseCases() {
           highlight="Live on Cardano mainnet"
         />
         <UseCaseCard
-          icon={<ScrollIcon />}
-          title="Academic Credentials"
-          description="Universities notarize diplomas via API. Graduates share a permanent URL. Employers verify instantly, no phone call, no account, forever."
-          href="https://docs.uverify.io/use-cases/academic-credentials"
-          highlight="Batch 500 diplomas for ~4 ADA total"
-        />
-        <UseCaseCard
           icon={<BoxIcon />}
           title="Product Passports"
           description="Manufacturers record authenticity at the production line. A QR code on the packaging points to an immutable, permanent record, even if the brand disappears."
           href="https://docs.uverify.io/use-cases/product-passports"
-        />
-        <UseCaseCard
-          icon={<ShieldIcon />}
-          title="Private Chain Attestations"
-          description="Anchor private or consortium blockchain states on Cardano. External auditors verify Merkle proofs without accessing the private chain."
-          href="https://docs.uverify.io/use-cases/private-chain-attestations"
         />
         <UseCaseCard
           icon={<ReceiptIcon />}
@@ -194,6 +187,14 @@ export default function UseCases() {
           tag="AI"
           description="When an AI agent buys something, UVerify records which legal terms it accepted and for which transaction. Readable by people and machines."
           href="https://docs.uverify.io/templates/built-in#agentreceipt"
+        />
+        <UseCaseCard
+          icon={<TagIcon />}
+          title="Pet Necklace"
+          tag="GDPR use case"
+          description="A lost-pet necklace reveals the owner's phone number only when the NFC chip and blockchain hash are combined. No database, no server, GDPR-safe."
+          href="https://docs.uverify.io/use-cases/pet-necklace"
+          highlight="Walkthrough on the Cardano community channel"
         />
       </div>
 
