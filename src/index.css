@@ -374,7 +374,15 @@ body {
   fill: rgb(3 30 48 / 0.85);
   transition: fill 0.45s;
 }
-.living-fingerprint-edge { stroke: rgb(255 255 255 / 0.55); }
+.living-fingerprint-edge { stroke: rgb(165 255 250 / 0.7); }
+.living-fingerprint-glass > svg {
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgb(var(--print-color) / 0.35));
+}
+.living-fingerprint-glass::before {
+  inset: -14%;
+  opacity: 0.75;
+}
 .living-fingerprint-glass .living-fingerprint-text { fill: rgb(228 251 255 / 0.92); }
 .living-fingerprint-idle .living-fingerprint-ridge-line { stroke: rgb(74 116 146); }
 .living-fingerprint-idle .living-fingerprint-text { fill: rgb(214 240 255 / 0.6); }

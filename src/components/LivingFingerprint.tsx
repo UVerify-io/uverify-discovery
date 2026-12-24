@@ -162,9 +162,9 @@ export default function LivingFingerprint({
                 x2="640"
                 y2="880"
               >
-                <stop offset="0" stopColor="#ffffff" stopOpacity="0.32" />
-                <stop offset="0.55" stopColor="#8cf0fa" stopOpacity="0.15" />
-                <stop offset="1" stopColor="#ffffff" stopOpacity="0.08" />
+                <stop offset="0" stopColor="#a5fffa" stopOpacity="0.46" />
+                <stop offset="0.55" stopColor="#50f8f3" stopOpacity="0.27" />
+                <stop offset="1" stopColor="#1de3e4" stopOpacity="0.2" />
               </linearGradient>
               {/* Hides everything but the outer edge of each ridge, which
                   leaves a thin border like the one on the glass buttons */}
