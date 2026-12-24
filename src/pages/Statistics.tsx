@@ -93,7 +93,14 @@ export default function Statistics() {
               <p className="text-sm font-semibold text-white/80">
                 As of {LAST_KNOWN_CERTIFICATES.date}
               </p>
-              <p className="mt-1 text-sm text-white/60">
+              <p className="mt-1 flex items-center justify-center gap-2.5 text-sm text-white/60">
+                <span
+                  aria-hidden="true"
+                  className="relative flex h-2 w-2 shrink-0"
+                >
+                  <span className="absolute h-full w-full rounded-full bg-yellow-400 opacity-75 motion-safe:animate-ping" />
+                  <span className="relative h-2 w-2 rounded-full bg-yellow-400 shadow-[0_0_10px_2px_rgb(255_190_32/0.7)]" />
+                </span>
                 Live statistics are not available right now.
               </p>
             </div>
