@@ -4,14 +4,11 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Publishes roadmap changes twice a day
+    - cron: '0 6 * * *'
+    - cron: '0 18 * * *'
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Update Roadmap
-    types:
-      - completed
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -25,7 +22,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,6 +34,46 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # The roadmap must not block a deployment. If this step fails, the
+      # committed public/roadmap.json is published instead.
+      - name: Fetch roadmap
+        id: roadmap
+        continue-on-error: true
+        env:
+          # PAT with the read:org and read:project scopes
+          GH_TOKEN: ${{ secrets.ROADMAP_GH_TOKEN }}
+        run: |
+          gh api graphql -f query='
+            query {
+              organization(login: "UVerify-io") {
+                projectV2(number: 1) {
+                  items(first: 100) {
+                    nodes {
+                      content {
+                        ... on Issue       { title body url }
+                        ... on DraftIssue  { title body }
+                        ... on PullRequest { title body url }
+                      }
+                      fieldValues(first: 10) {
+                        nodes {
+                          ... on ProjectV2ItemFieldSingleSelectValue {
+                            name
+                            field { ... on ProjectV2SingleSelectField { name } }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ' > "$RUNNER_TEMP/roadmap-response.json"
+          node .github/scripts/build-roadmap.mjs "$RUNNER_TEMP/roadmap-response.json" public/roadmap.json
+
+      - name: Warn about outdated roadmap
+        if: steps.roadmap.outcome == 'failure'
+        run: echo "::warning::The roadmap could not be fetched. This deployment uses the last committed version."
 
       - name: Build
         run: npm run build

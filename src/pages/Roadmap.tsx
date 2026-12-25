@@ -1,5 +1,6 @@
-// Roadmap data is fetched from public/roadmap.json, which is updated twice daily
-// by the GitHub Action at .github/workflows/update-roadmap.yml.
+// .github/workflows/deploy.yml writes a fresh roadmap.json from the GitHub project
+// into every deployment, at least twice a day. The committed public/roadmap.json is
+// only the fallback for that step and for local development.
 
 import { useEffect, useState } from 'react';
 
