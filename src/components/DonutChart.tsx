@@ -56,14 +56,16 @@ export default function DonutChart({
   const innerR = outerR - thickness;
   const GAP = 2;
 
-  let currentAngle = 0;
-
-  const paths = segments.map((seg) => {
+  const paths = segments.map((seg, index) => {
     const sweep = (seg.value / total) * 360;
     if (sweep < 0.5) return null;
-    const startAngle = currentAngle + GAP / 2;
-    const endAngle = currentAngle + sweep - GAP / 2;
-    currentAngle += sweep;
+    const angle = segments
+      .slice(0, index)
+      .map((previous) => (previous.value / total) * 360)
+      .filter((previousSweep) => previousSweep >= 0.5)
+      .reduce((sum, previousSweep) => sum + previousSweep, 0);
+    const startAngle = angle + GAP / 2;
+    const endAngle = angle + sweep - GAP / 2;
 
     const outer1 = polarToCartesian(cx, cy, outerR, startAngle);
     const outer2 = polarToCartesian(cx, cy, outerR, endAngle);

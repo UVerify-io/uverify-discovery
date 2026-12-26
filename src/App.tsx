@@ -9,6 +9,7 @@ import HowItWorks from './pages/HowItWorks';
 import UseCases from './pages/UseCases';
 import Logo from './assets/uverify.svg';
 import { Link } from 'react-router';
+import { useIsHydrated } from './lib/useIsHydrated';
 import type { MetaFunction } from 'react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getAllPosts } from './lib/blog.server';
@@ -125,7 +126,7 @@ export default function App({
   loaderData: { posts: TeaserPost[] };
 }) {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [animationsReady, setAnimationsReady] = useState(false);
+  const animationsReady = useIsHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const slideContents = useMemo(
@@ -147,7 +148,6 @@ export default function App({
   useEffect(() => {
     const container = containerRef.current;
     const observers: IntersectionObserver[] = [];
-    setAnimationsReady(true);
     // Page Down, Space and the arrow keys only scroll the element that has focus
     if (document.activeElement === document.body) {
       container?.focus({ preventScroll: true });

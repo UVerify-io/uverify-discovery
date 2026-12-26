@@ -37,37 +37,37 @@ type Pages = {
 };
 
 type RouteFiles = {
-  "root.tsx": {
+  "root.tsx": | {
     id: "root";
     page: "/" | "/terms-of-use" | "/privacy-policy" | "/blog" | "/blog/rss.xml" | "/blog/:slug" | "/sitemap.xml";
   };
-  "./App.tsx": {
+  "./App.tsx": | {
     id: "App";
-    page: "/";
+    page: | "/";
   };
-  "./pages/TermsOfUse.tsx": {
+  "./pages/TermsOfUse.tsx": | {
     id: "pages/TermsOfUse";
-    page: "/terms-of-use";
+    page: | "/terms-of-use";
   };
-  "./pages/PrivacyPolicy.tsx": {
+  "./pages/PrivacyPolicy.tsx": | {
     id: "pages/PrivacyPolicy";
-    page: "/privacy-policy";
+    page: | "/privacy-policy";
   };
-  "./pages/blog/Index.tsx": {
+  "./pages/blog/Index.tsx": | {
     id: "pages/blog/Index";
-    page: "/blog";
+    page: | "/blog";
   };
-  "./pages/blog/Rss.ts": {
+  "./pages/blog/Rss.ts": | {
     id: "pages/blog/Rss";
-    page: "/blog/rss.xml";
+    page: | "/blog/rss.xml";
   };
-  "./pages/blog/Post.tsx": {
+  "./pages/blog/Post.tsx": | {
     id: "pages/blog/Post";
-    page: "/blog/:slug";
+    page: | "/blog/:slug";
   };
-  "./pages/Sitemap.ts": {
+  "./pages/Sitemap.ts": | {
     id: "pages/Sitemap";
-    page: "/sitemap.xml";
+    page: | "/sitemap.xml";
   };
 };
 

@@ -223,6 +223,9 @@ export default function FingerprintTool() {
     if (demoRun === 0) {
       const linked = new URLSearchParams(window.location.search).get('hash');
       if (linked) {
+        // The address and the motion setting only exist in the browser, so this
+        // cannot be the initial state of the prerendered page
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         goLive();
         enterFingerprint(linked);
         scrollIntoView();

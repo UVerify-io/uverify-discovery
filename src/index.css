@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 @config '../tailwind.config.js';
+/* Tailwind finds the word "container" in the sources and generates a class for it.
+   Its media query for the raw h-xs screen is invalid CSS and breaks the build. */
+@source not inline('container');
 
 /* Prevent white flash during section fade-in animations.
    All gradients share rgb(3 8 18) as their dark base colour. */

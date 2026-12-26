@@ -6,7 +6,7 @@ The landing page for [uverify.io](https://uverify.io) — an explainer for the U
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22.22+
 - npm
 
 ### Installation
