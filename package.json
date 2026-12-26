@@ -14,7 +14,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@react-router/node": "^7.14.2",
+    "@react-router/node": "^8.5.5",
     "@tailwindcss/vite": "^4.3.5",
     "gray-matter": "^4.0.3",
     "isbot": "^5.2.6",
