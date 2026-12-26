@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
+import { useIsHydrated } from '../lib/useIsHydrated';
 
 export type Mood = 'idle' | 'absorbing' | 'ready' | 'scanning' | 'verified';
 
@@ -67,15 +68,16 @@ export default function LivingFingerprint({
   // The hero and the lookup both show a print, so the SVG ids must differ
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const moodRef = useRef(mood);
-  moodRef.current = mood;
+  useEffect(() => {
+    moodRef.current = mood;
+  }, [mood]);
   // The ridge text is decoration. Leaving it out of the prerendered HTML keeps
   // hundreds of random characters away from crawlers.
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => setIsMounted(true), []);
+  const isHydrated = useIsHydrated();
 
   useEffect(() => {
     const element = svg.current;
-    if (!isMounted || !element) return;
+    if (!isHydrated || !element) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const paths = Array.from(element.querySelectorAll('textPath'));
@@ -114,7 +116,7 @@ export default function LivingFingerprint({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [isMounted]);
+  }, [isHydrated]);
 
   return (
     <div
@@ -228,7 +230,7 @@ export default function LivingFingerprint({
             fill={`url(#${id}-beam)`}
           />
         </g>
-        {isMounted &&
+        {isHydrated &&
           RIDGES.map(({ ring, path }, ridge) => (
             <text
               key={path}

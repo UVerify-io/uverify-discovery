@@ -1,18 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useIsHydrated } from '../../lib/useIsHydrated';
 
 interface CodeCopyProps {
   containerRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export default function CodeCopy({ containerRef }: CodeCopyProps) {
-  const [hydrated, setHydrated] = useState(false);
+  const isHydrated = useIsHydrated();
 
   useEffect(() => {
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated || !containerRef.current) return;
+    if (!isHydrated || !containerRef.current) return;
 
     const figures = containerRef.current.querySelectorAll<HTMLElement>(
       '[data-rehype-pretty-code-figure]',
@@ -49,7 +46,7 @@ export default function CodeCopy({ containerRef }: CodeCopyProps) {
       figure.style.position = 'relative';
       figure.appendChild(button);
     });
-  }, [hydrated, containerRef]);
+  }, [isHydrated, containerRef]);
 
   return null;
 }

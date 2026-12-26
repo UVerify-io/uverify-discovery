@@ -41,7 +41,8 @@ function parseFrontmatter(raw: string): { data: Record<string, unknown>; content
 
 const markdownFiles = import.meta.glob<string>('/content/blog/*.md', {
   eager: true,
-  as: 'raw',
+  query: '?raw',
+  import: 'default',
 });
 
 const dateString = z

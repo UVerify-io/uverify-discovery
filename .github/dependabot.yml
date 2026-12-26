@@ -9,8 +9,19 @@ updates:
     cooldown:
       default-days: 3
     groups:
+      # These packages only work together in the same major version
+      react-router:
+        patterns: [react-router, "@react-router/*"]
+      eslint:
+        patterns: [eslint, "@eslint/*", "eslint-plugin-*", typescript-eslint, globals]
+      vite:
+        patterns: [vite, "@vitejs/*"]
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint does not support newer versions yet
+      - dependency-name: typescript
+        versions: [">=6.1"]
     commit-message:
       prefix: chore
       include: scope
