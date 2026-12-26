@@ -9,6 +9,8 @@
     "build": "react-router build",
     "deploy": "react-router build --mode production && firebase deploy --only hosting --public dist/client",
     "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
+    "test": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -33,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@playwright/test": "^1.66.1",
     "@react-router/dev": "^7.18.8",
     "@types/node": "^25.9.13",
     "@types/react": "^19.3.4",

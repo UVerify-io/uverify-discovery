@@ -42,6 +42,17 @@ The build output lands in `dist/client/` — this is the folder to deploy. It co
 
 The `dist/server/` folder is an intermediate SSR bundle used during the build to generate the HTML; it does not need to be deployed.
 
+## Tests
+
+```bash
+npm run typecheck
+npm run lint
+npx playwright install chromium   # once
+npm run build && npm test
+```
+
+The browser tests in `tests/` run against the build in `dist/client/` and use mocked API responses. Every pull request runs all of these checks via [.github/workflows/checks.yml](.github/workflows/checks.yml).
+
 ## Deployment
 
 The project deploys to GitHub Pages automatically on every push to `main` via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).

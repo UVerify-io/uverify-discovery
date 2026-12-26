@@ -26,3 +26,7 @@ dist-ssr
 .firebaserc
 
 .firebase/
+
+# Playwright
+test-results
+playwright-report
